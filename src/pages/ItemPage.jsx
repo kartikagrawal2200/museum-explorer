@@ -1,10 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import JourneyTimeline from '../components/JourneyTimeline.jsx';
+import Footer from '../components/Footer.jsx';
 import { getAllItems } from '../utils/loadItems.js';
-import { parseMetadata, shortCategoryLabel } from '../utils/formatItem.js';
+import { getLicenceUrl, parseMetadata, shortCategoryLabel } from '../utils/formatItem.js';
 
 const ZOOM_LEVELS = [1, 1.6, 2.4];
+
+function isOfficialMuseumUrl(url) {
+  if (!url) return false;
+  return /metmuseum\.org|clevelandart\.org|artic\.edu/i.test(url);
+}
 
 export default function ItemPage() {
   const { id } = useParams();
@@ -16,7 +22,31 @@ export default function ItemPage() {
   );
 
   const [zoomIndex, setZoomIndex] = useState(0);
+  const rightPaneRef = useRef(null);
   const zoom = ZOOM_LEVELS[zoomIndex];
+
+  // Lock window scroll on desktop so only the right column scrolls
+  useEffect(() => {
+    const syncBodyScroll = () => {
+      if (window.innerWidth > 960) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    };
+    syncBodyScroll();
+    window.addEventListener('resize', syncBodyScroll);
+    return () => {
+      window.removeEventListener('resize', syncBodyScroll);
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  // Reset right pane scroll when switching objects
+  useEffect(() => {
+    if (rightPaneRef.current) rightPaneRef.current.scrollTop = 0;
+    setZoomIndex(0);
+  }, [decodedId]);
 
   if (!item) {
     return (
@@ -28,6 +58,7 @@ export default function ItemPage() {
             ← Back to Home
           </Link>
         </div>
+        <Footer />
       </main>
     );
   }
@@ -39,64 +70,80 @@ export default function ItemPage() {
     setZoomIndex((i) => (i + 1) % ZOOM_LEVELS.length);
   };
 
-  return (
-    <main className="page-container">
-      <div className="breadcrumb-row">
-        <Link to="/" className="back-link">
-          ← Back to all objects
-        </Link>
-      </div>
+  // Forward wheel scroll anywhere on the page to the right column
+  // (except when panning inside a zoomed image).
+  const handleShellWheel = (event) => {
+    if (window.innerWidth <= 960) return;
+    const rightPane = rightPaneRef.current;
+    if (!rightPane) return;
 
-      <article className="item-page-layout">
-        {/* Large zoomable image panel */}
-        <section className="item-image-panel" aria-label="Object image viewer">
-          <div className="zoom-toolbar">
+    // Allow natural scrolling inside the right column itself
+    if (rightPane.contains(event.target)) return;
+
+    // Allow natural panning inside a zoomed image viewport
+    const inZoomViewport = Boolean(event.target.closest?.('.zoom-viewport'));
+    if (inZoomViewport && zoom > 1) return;
+
+    event.preventDefault();
+    rightPane.scrollTop += event.deltaY;
+  };
+
+  return (
+    <main className="item-shell" onWheel={handleShellWheel}>
+      {/* Left column: completely still on desktop */}
+      <section className="item-left-pane" aria-label="Object image viewer">
+        <div className="item-left-top">
+          <Link to="/" className="back-link">
+            ← Back to all objects
+          </Link>
+
+          <div className="zoom-controls">
             <span className="zoom-hint">
               {zoom === 1 ? 'Click image to zoom' : `Zoom: ${zoom}×`}
             </span>
-            <div className="zoom-controls">
-              <button
-                type="button"
-                className="zoom-btn"
-                onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
-                disabled={zoomIndex === 0}
-                aria-label="Zoom out"
-              >
-                −
-              </button>
-              <button
-                type="button"
-                className="zoom-btn"
-                onClick={() => setZoomIndex((i) => Math.min(ZOOM_LEVELS.length - 1, i + 1))}
-                disabled={zoomIndex === ZOOM_LEVELS.length - 1}
-                aria-label="Zoom in"
-              >
-                +
-              </button>
-              <button
-                type="button"
-                className="zoom-btn"
-                onClick={() => setZoomIndex(0)}
-                disabled={zoomIndex === 0}
-              >
-                Reset
-              </button>
-            </div>
+            <button
+              type="button"
+              className="zoom-btn"
+              onClick={() => setZoomIndex((i) => Math.max(0, i - 1))}
+              disabled={zoomIndex === 0}
+              aria-label="Zoom out"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              className="zoom-btn"
+              onClick={() => setZoomIndex((i) => Math.min(ZOOM_LEVELS.length - 1, i + 1))}
+              disabled={zoomIndex === ZOOM_LEVELS.length - 1}
+              aria-label="Zoom in"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              className="zoom-btn"
+              onClick={() => setZoomIndex(0)}
+              disabled={zoomIndex === 0}
+            >
+              Reset
+            </button>
           </div>
+        </div>
 
-          <div className={`zoom-viewport ${zoom > 1 ? 'is-zoomed' : ''}`}>
-            <img
-              src={item.image}
-              alt={item.name}
-              className="zoom-image"
-              style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
-              onClick={cycleZoom}
-            />
-          </div>
-        </section>
+        <div className={`zoom-viewport ${zoom > 1 ? 'is-zoomed' : ''}`}>
+          <img
+            src={item.image}
+            alt={item.name}
+            className="zoom-image"
+            style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
+            onClick={cycleZoom}
+          />
+        </div>
+      </section>
 
-        {/* Details column */}
-        <section className="item-details-panel">
+      {/* Right column: independently scrollable details + footer */}
+      <div className="item-right-pane" ref={rightPaneRef}>
+        <article className="item-details-panel">
           <div className="card-meta">
             <span className="card-label">{label}</span>
             <span className="card-period">{item.period}</span>
@@ -104,10 +151,40 @@ export default function ItemPage() {
 
           <h1 className="item-page-title">{item.name}</h1>
 
+          {item.isMachineTranslated && (
+            <span className="translated-badge">Machine translated</span>
+          )}
+
           {!meta.isStructuredMetadata && meta.description !== 'Not recorded' && (
             <div className="detail-section">
               <h2 className="detail-heading">About this object</h2>
               <p className="detail-description">{meta.description}</p>
+              {item.aboutSource && item.aboutSourceUrl && (
+                <p className="about-attribution">
+                  Source:{' '}
+                  <a
+                    href={item.aboutSourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-accent-link"
+                  >
+                    {item.aboutSource} ↗
+                  </a>
+                  {item.aboutLicence && item.aboutLicenceUrl && (
+                    <>
+                      {' · '}
+                      <a
+                        href={item.aboutLicenceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-accent-link"
+                      >
+                        {item.aboutLicence} ↗
+                      </a>
+                    </>
+                  )}
+                </p>
+              )}
             </div>
           )}
 
@@ -125,12 +202,16 @@ export default function ItemPage() {
               <div>
                 <dt>Country / Origin</dt>
                 <dd>
-                  <Link
-                    to={`/country/${encodeURIComponent(item.country)}`}
-                    className="inline-accent-link"
-                  >
-                    {item.country}
-                  </Link>
+                  {item.country && item.country !== 'Not recorded' ? (
+                    <Link
+                      to={`/country/${encodeURIComponent(item.country)}`}
+                      className="inline-accent-link"
+                    >
+                      {item.country}
+                    </Link>
+                  ) : (
+                    'Not recorded'
+                  )}
                 </dd>
               </div>
               <div>
@@ -139,7 +220,11 @@ export default function ItemPage() {
               </div>
               <div>
                 <dt>Material</dt>
-                <dd>{meta.material}</dd>
+                <dd>
+                  {item.material && item.material !== 'Not recorded'
+                    ? item.material
+                    : meta.material}
+                </dd>
               </div>
               <div>
                 <dt>Dimensions</dt>
@@ -200,18 +285,76 @@ export default function ItemPage() {
             <JourneyTimeline journey={item.journey} />
           </div>
 
+          {(item.originalName || item.originalHistory || item.originalTypeRaw) && (
+            <div className="detail-section original-record-box notranslate">
+              <h2 className="detail-heading">Original record</h2>
+              <dl className="original-record-list">
+                {item.originalName && (
+                  <div>
+                    <dt>Original title</dt>
+                    <dd>{item.originalName}</dd>
+                  </div>
+                )}
+                {item.originalTypeRaw && (
+                  <div>
+                    <dt>Original type</dt>
+                    <dd>{item.originalTypeRaw}</dd>
+                  </div>
+                )}
+                {item.originalHistory && (
+                  <div>
+                    <dt>Original description</dt>
+                    <dd>{item.originalHistory}</dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          )}
+
           <div className="detail-section credits-box">
             <h2 className="detail-heading">Credits &amp; source</h2>
             <dl className="credits-list">
               <div>
                 <dt>Image credit</dt>
-                <dd>{item.imageCredit}</dd>
+                <dd className="notranslate">{item.imageCredit}</dd>
               </div>
               <div>
                 <dt>Licence</dt>
-                <dd>{item.licence}</dd>
+                <dd className="notranslate">
+                  {item.licenceUrl || getLicenceUrl(item.licence) ? (
+                    <a
+                      href={item.licenceUrl || getLicenceUrl(item.licence)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-accent-link"
+                    >
+                      {item.licence} ↗
+                    </a>
+                  ) : (
+                    item.licence
+                  )}
+                </dd>
               </div>
             </dl>
+            {item.relatedLinks && item.relatedLinks.length > 0 && (
+              <div className="related-links-box">
+                <span className="related-links-heading">Related reading</span>
+                <ul className="related-links-list">
+                  {item.relatedLinks.map((link) => (
+                    <li key={link.url}>
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-accent-link"
+                      >
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             {item.sourceUrl && (
               <a
                 href={item.sourceUrl}
@@ -219,12 +362,17 @@ export default function ItemPage() {
                 rel="noopener noreferrer"
                 className="modal-open-link"
               >
-                View official museum record <span aria-hidden="true">↗</span>
+                {isOfficialMuseumUrl(item.sourceUrl)
+                  ? 'View official museum record'
+                  : 'View source record'}{' '}
+                <span aria-hidden="true">↗</span>
               </a>
             )}
           </div>
-        </section>
-      </article>
+        </article>
+
+        <Footer />
+      </div>
     </main>
   );
 }

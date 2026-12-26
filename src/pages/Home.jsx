@@ -1,6 +1,10 @@
 import { useMemo, useState } from 'react';
+import CinematicIntro from '../components/CinematicIntro.jsx';
 import HeroSection from '../components/HeroSection.jsx';
-import FeaturedSlider from '../components/FeaturedSlider.jsx';
+import StoryChrome from '../components/StoryChrome.jsx';
+import StoryIntro from '../components/StoryIntro.jsx';
+import GalleryWalk from '../components/GalleryWalk.jsx';
+import StoryTimeline from '../components/StoryTimeline.jsx';
 import CategoryTiles from '../components/CategoryTiles.jsx';
 import ItemGrid, { CountryCard } from '../components/ItemGrid.jsx';
 import ItemModal from '../components/ItemModal.jsx';
@@ -58,7 +62,7 @@ export default function Home() {
 
   const hasActiveFilters = Boolean(search.trim() || country || museum || category || period);
 
-  // Filters ALWAYS search all 100 objects, never just the first 24 loaded.
+  // Filters ALWAYS search all objects, never just the first 24 loaded.
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allItems.filter((item) => {
@@ -103,27 +107,32 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Full-screen Hero (kept as it is) */}
+      <CinematicIntro />
+      <StoryChrome />
+
+      {/* Chapter 1: Cinematic Spotlight Hero with 3D floating objects */}
       <HeroSection
         items={allItems}
         onSelectItem={setSelectedItem}
         onExploreClick={() =>
-          document.getElementById('featured-section')?.scrollIntoView({
+          document.getElementById('chapter-gallery-walk')?.scrollIntoView({
             behavior: 'smooth',
             block: 'start',
           })
         }
       />
 
-      <main className="page-container landing-main">
-        {/* 2. Large sliding banner of featured objects, one per category */}
-        <RevealOnScroll>
-          <div id="featured-section" className="scroll-anchor">
-            <FeaturedSlider items={allItems} onSelectItem={setSelectedItem} />
-          </div>
-        </RevealOnScroll>
+      {/* Chapter 2: Short introduction with live GSAP count-up numbers */}
+      <StoryIntro items={allItems} />
 
-        {/* 3. Category tiles, each with its own accent colour */}
+      {/* Chapter 3: Pinned GSAP ScrollTrigger Gallery Walk */}
+      <GalleryWalk items={allItems} onSelectItem={setSelectedItem} />
+
+      {/* Chapter 4: Journey through time — oldest to newest */}
+      <StoryTimeline items={allItems} onSelectItem={setSelectedItem} />
+
+      <main className="page-container landing-main">
+        {/* Category tiles + working collection grid (Chapters 5–7 coming next!) */}
         <RevealOnScroll>
           <div className="landing-section">
             <CategoryTiles

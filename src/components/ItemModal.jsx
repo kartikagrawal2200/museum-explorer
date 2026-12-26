@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-import { shortCategoryLabel } from '../utils/formatItem.js';
+import { getLicenceUrl, shortCategoryLabel } from '../utils/formatItem.js';
 
 export default function ItemModal({ item, onClose }) {
   const closeBtnRef = useRef(null);
@@ -96,8 +96,25 @@ export default function ItemModal({ item, onClose }) {
               <dd>{item.findSpot}</dd>
             </div>
             <div>
-              <dt>Original type</dt>
-              <dd>{item.originalType}</dd>
+              <dt>Credit</dt>
+              <dd className="notranslate" title={item.imageCredit}>{item.imageCredit}</dd>
+            </div>
+            <div>
+              <dt>Licence</dt>
+              <dd className="notranslate">
+                {(item.licenceUrl || getLicenceUrl(item.licence)) ? (
+                  <a
+                    href={item.licenceUrl || getLicenceUrl(item.licence)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-accent-link"
+                  >
+                    {item.licence} ↗
+                  </a>
+                ) : (
+                  item.licence
+                )}
+              </dd>
             </div>
           </dl>
 
@@ -109,6 +126,16 @@ export default function ItemModal({ item, onClose }) {
             >
               Open full page <span aria-hidden="true">↗</span>
             </Link>
+            {item.sourceUrl && (
+              <a
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-accent-link"
+              >
+                Source ↗
+              </a>
+            )}
             <button type="button" className="modal-cancel-btn" onClick={onClose}>
               Close
             </button>

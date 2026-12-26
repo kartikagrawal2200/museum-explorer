@@ -2,12 +2,12 @@ import { useMemo } from 'react';
 import { shortCategoryLabel } from '../utils/formatItem.js';
 
 const CATEGORY_META = [
-  { key: 'Sculpture', accent: '#e08a78', tint: 'rgba(224, 138, 120, 0.14)' },
-  { key: 'Vessels', accent: '#4fa39b', tint: 'rgba(79, 163, 155, 0.14)' },
-  { key: 'Jewellery & Coins', accent: '#e3a94b', tint: 'rgba(227, 169, 75, 0.14)' },
-  { key: 'Weapons', accent: '#7b88d8', tint: 'rgba(123, 136, 216, 0.15)' },
-  { key: 'Textiles', accent: '#c97b84', tint: 'rgba(201, 123, 132, 0.14)' },
-  { key: 'Other', accent: '#8ca196', tint: 'rgba(140, 161, 150, 0.14)' },
+  { key: 'Sculpture', accent: 'var(--accent)', tint: 'rgba(36, 64, 142, 0.06)' },
+  { key: 'Vessels', accent: 'var(--accent)', tint: 'rgba(36, 64, 142, 0.06)' },
+  { key: 'Jewellery & Coins', accent: 'var(--accent)', tint: 'rgba(36, 64, 142, 0.06)' },
+  { key: 'Weapons', accent: 'var(--accent)', tint: 'rgba(36, 64, 142, 0.06)' },
+  { key: 'Textiles', accent: 'var(--accent)', tint: 'rgba(36, 64, 142, 0.06)' },
+  { key: 'Other', accent: 'var(--accent)', tint: 'rgba(36, 64, 142, 0.06)' },
 ];
 
 export default function CategoryTiles({ items, activeCategory, onSelectCategory }) {

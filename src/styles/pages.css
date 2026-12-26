@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(14, 12, 10, 0.78);
+  background: rgba(28, 34, 48, 0.42);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -13,15 +13,15 @@
 
 .modal-square {
   position: relative;
-  width: min(560px, 92vw);
-  aspect-ratio: 1 / 1;
+  width: min(820px, 94vw);
+  height: min(560px, 88vh);
   background: var(--surface);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
 }
 
 .modal-close {
@@ -33,7 +33,7 @@
   height: 34px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(32, 30, 26, 0.82);
+  background: var(--surface);
   color: var(--text);
   font-size: 1.3rem;
   line-height: 1;
@@ -46,35 +46,38 @@
 
 .modal-close:hover,
 .modal-close:focus-visible {
-  background: #3a342d;
+  background: var(--surface);
   border-color: var(--accent);
   outline: none;
 }
 
 .modal-image-wrap {
-  flex: 1 1 54%;
   min-height: 0;
-  background: #171512;
+  height: 100%;
+  background: var(--pedestal);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  padding: 18px;
 }
 
 .modal-image {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  padding: 10px;
 }
 
 .modal-body {
-  flex: 0 0 auto;
-  padding: 16px 20px 18px;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 24px 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  border-top: 1px solid var(--border);
+  gap: 14px;
+  border-left: 1px solid var(--border);
   background: var(--surface);
 }
 
@@ -129,7 +132,7 @@
   padding: 9px 16px;
   border-radius: 8px;
   background: var(--accent);
-  color: #1f1b17;
+  color: #ffffff;
   font-size: 0.86rem;
   font-weight: 700;
   transition: background-color 0.15s ease;
@@ -158,16 +161,24 @@
   outline: none;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 720px) {
   .modal-square {
-    aspect-ratio: auto;
-    max-height: 90vh;
+    width: min(520px, 94vw);
+    height: auto;
+    max-height: 90svh;
+    grid-template-columns: 1fr;
     overflow-y: auto;
   }
 
   .modal-image-wrap {
-    flex: none;
     height: 240px;
+  }
+
+  .modal-body {
+    height: auto;
+    overflow-y: visible;
+    border-left: 0;
+    border-top: 1px solid var(--border);
   }
 
   .modal-facts {
@@ -175,7 +186,7 @@
   }
 }
 
-/* Step 4: Full Object Page */
+/* Shared back-link / breadcrumb row */
 .breadcrumb-row {
   margin-bottom: 18px;
 }
@@ -190,35 +201,46 @@
   color: var(--accent);
 }
 
-.item-page-layout {
+/* Step 4: Fixed Split-Pane Object Page (desktop) */
+.item-shell {
+  height: calc(100vh - 64px);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-top: 1px solid var(--border);
 }
 
-.item-image-panel {
-  position: sticky;
-  top: 84px;
+.item-left-pane {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border-right: 1px solid var(--border);
   overflow: hidden;
 }
 
-.zoom-toolbar {
+.item-left-top {
+  flex: 0 0 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 10px 14px;
+  padding: 12px 20px;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  font-size: 0.8rem;
+}
+
+.zoom-hint {
+  font-size: 0.78rem;
   color: var(--text-muted);
+  margin-right: 4px;
 }
 
 .zoom-controls {
   display: flex;
+  align-items: center;
   gap: 6px;
 }
 
@@ -243,13 +265,32 @@
 }
 
 .zoom-viewport {
-  height: min(68vh, 620px);
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: auto;
-  background: radial-gradient(circle at 50% 45%, #342f28 0%, #171512 100%);
+  background: var(--pedestal);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: 24px;
+}
+
+.item-right-pane {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-right-pane .item-details-panel {
+  padding: 28px 32px 40px;
+  flex: 1 0 auto;
+}
+
+.item-right-pane .site-footer {
+  padding: 28px 32px;
 }
 
 .zoom-image {
@@ -412,12 +453,25 @@
 }
 
 @media (max-width: 960px) {
-  .item-page-layout {
+  .item-shell {
+    height: auto;
     grid-template-columns: 1fr;
+    overflow: visible;
   }
 
-  .item-image-panel {
-    position: static;
+  .item-left-pane {
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .item-right-pane {
+    height: auto;
+    overflow-y: visible;
+  }
+
+  .item-right-pane .item-details-panel {
+    padding: 24px 20px 32px;
   }
 
   .zoom-viewport {
@@ -613,7 +667,7 @@
 .filter-clear-btn {
   background: transparent;
   color: var(--accent);
-  border: 1px solid rgba(224, 138, 120, 0.4);
+  border: 1px solid rgba(36, 64, 142, 0.14);
   border-radius: 8px;
   padding: 9px 14px;
   font: inherit;
@@ -625,7 +679,7 @@
 }
 
 .filter-clear-btn:hover:not(:disabled) {
-  background: rgba(224, 138, 120, 0.12);
+  background: rgba(36, 64, 142, 0.14);
 }
 
 .filter-clear-btn:disabled {
@@ -734,5 +788,274 @@
 .made-by-note {
   margin: 6px 0 0;
   font-size: 0.94rem;
+  color: var(--text-body);
+}
+
+/* Museums directory page (/museums) */
+.museums-page {
+  padding-bottom: 84px;
+  overflow-x: clip;
+}
+
+.museums-page-title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.museums-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.museums-search-input,
+.museums-country-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 16px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.15s ease;
+}
+
+.museums-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.museums-search-input:focus,
+.museums-country-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.museums-clear-btn {
+  min-height: 48px;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+
+.museums-count-note {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+.museums-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.museum-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.museum-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.museum-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+.museum-card-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  flex: 0 0 auto;
+  background: var(--pedestal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.museum-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.museum-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 10px;
+  padding: 20px 22px 22px;
+}
+
+.museum-card-country {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.museum-card-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.museum-card-count {
+  font-size: 15px;
+  color: var(--text-body);
+}
+
+.museum-card-cta {
+  margin-top: auto;
+  padding-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(36, 64, 142, 0.14);
+  border: 1px solid rgba(36, 64, 142, 0.14);
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.museum-card:hover .museum-card-cta {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .museums-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .museums-filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .museums-filter-bar .museums-clear-btn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .museums-page-title {
+    font-size: 32px;
+  }
+
+  .museums-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .museums-filter-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .museums-filter-bar .museums-clear-btn {
+    grid-column: span 1;
+  }
+}
+
+/* Wikipedia attribution & related reading links on Object page */
+.about-attribution {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.related-links-box {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.related-links-heading {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.related-links-list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.86rem;
+}
+
+/* Machine translated badge & Original record box (excluded from translation) */
+.translated-badge {
+  align-self: flex-start;
+  margin-top: -12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(36, 64, 142, 0.14);
+  border: 1px solid rgba(36, 64, 142, 0.14);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.original-record-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.original-record-list dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.original-record-list dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
   color: var(--text-body);
 }

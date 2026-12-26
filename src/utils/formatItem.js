@@ -133,3 +133,17 @@ export function getPeriodBucket(period) {
 
   return 'Other / Unspecified';
 }
+
+/**
+ * Returns the official Creative Commons licence URL for a licence label.
+ */
+export function getLicenceUrl(licence) {
+  const l = String(licence || '').toLowerCase();
+  if (l.includes('cc0')) return 'https://creativecommons.org/publicdomain/zero/1.0/';
+  if (l.includes('public domain mark') || l.includes('pdm')) {
+    return 'https://creativecommons.org/publicdomain/mark/1.0/';
+  }
+  if (l.includes('by-sa')) return 'https://creativecommons.org/licenses/by-sa/4.0/';
+  if (l.includes('cc by')) return 'https://creativecommons.org/licenses/by/4.0/';
+  return '';
+}

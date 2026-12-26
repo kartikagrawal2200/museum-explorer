@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
+import Logo from './Logo.jsx';
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="footer-brand">
-          <span className="footer-title">Museum Explorer</span>
+          <Logo />
           <p className="footer-note">
             Exploring open-access historical objects worldwide. Missing facts are shown as
             &ldquo;Not recorded&rdquo; — never invented.

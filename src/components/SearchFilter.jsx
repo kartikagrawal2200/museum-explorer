@@ -101,10 +101,28 @@ export default function SearchFilter({
         </button>
       </div>
 
-      <div className="filter-status">
-        {hasActiveFilters
-          ? `Showing ${resultCount} matching ${resultCount === 1 ? 'object' : 'objects'} out of ${totalCount} total`
-          : `Searching all ${totalCount} verified open-access objects`}
+      <div className="search-count-footer" aria-live="polite">
+        {resultCount === 0 ? (
+          <div className="search-empty-inline">
+            <span className="count-pill">No objects found</span>
+            <button
+              type="button"
+              className="filter-clear-btn inline-reset-btn"
+              onClick={onClear}
+            >
+              Clear filters
+            </button>
+          </div>
+        ) : hasActiveFilters ? (
+          <span className="count-pill">
+            Showing <strong>{resultCount}</strong> of <strong>{totalCount}</strong>{' '}
+            {totalCount === 1 ? 'object' : 'objects'}
+          </span>
+        ) : (
+          <span className="count-pill">
+            <strong>{totalCount}</strong> {totalCount === 1 ? 'object' : 'objects'}
+          </span>
+        )}
       </div>
     </div>
   );

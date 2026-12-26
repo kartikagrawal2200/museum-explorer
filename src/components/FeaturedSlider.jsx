@@ -3,12 +3,12 @@ import { Link } from 'react-router-dom';
 import { getCardDescription, shortCategoryLabel } from '../utils/formatItem.js';
 
 const CATEGORY_ACCENTS = {
-  Sculpture: '#e08a78',
-  Vessels: '#4fa39b',
-  'Jewellery & Coins': '#e3a94b',
-  Weapons: '#7b88d8',
-  Textiles: '#c97b84',
-  Other: '#8ca196',
+  Sculpture: 'var(--accent)',
+  Vessels: 'var(--accent)',
+  'Jewellery & Coins': 'var(--accent)',
+  Weapons: 'var(--accent)',
+  Textiles: 'var(--accent)',
+  Other: 'var(--accent)',
 };
 
 const ORDER = [
@@ -31,7 +31,7 @@ export default function FeaturedSlider({ items, onSelectItem }) {
     }
     return ORDER.filter((cat) => byCat.has(cat)).map((cat) => ({
       category: cat,
-      accent: CATEGORY_ACCENTS[cat] || '#e08a78',
+      accent: CATEGORY_ACCENTS[cat] || 'var(--accent)',
       item: byCat.get(cat),
     }));
   }, [items]);

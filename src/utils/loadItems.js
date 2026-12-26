@@ -2,6 +2,7 @@ import metItems from '../data/met-items.json';
 import cmaItems from '../data/cma-items.json';
 import aicItems from '../data/aic-items.json';
 import europeanaItems from '../data/europeana-items.json';
+import indiaItems from '../data/india-items.json';
 import manualItems from '../data/manual-items.json';
 
 function cleanValue(value) {
@@ -14,6 +15,7 @@ export function getAllItems() {
     ...(Array.isArray(cmaItems) ? cmaItems : []),
     ...(Array.isArray(aicItems) ? aicItems : []),
     ...(Array.isArray(europeanaItems) ? europeanaItems : []),
+    ...(Array.isArray(indiaItems) ? indiaItems : []),
     ...(Array.isArray(manualItems) ? manualItems : []),
   ];
 
@@ -26,19 +28,31 @@ export function getAllItems() {
     items.push({
       id: raw.id,
       name: cleanValue(raw.name),
+      originalName: typeof raw.originalName === 'string' ? raw.originalName.trim() : '',
       type: cleanValue(raw.type),
       originalType: cleanValue(raw.originalType || raw.type),
+      originalTypeRaw: typeof raw.originalTypeRaw === 'string' ? raw.originalTypeRaw.trim() : '',
       country: cleanValue(raw.country),
       period: cleanValue(raw.period),
       image: typeof raw.image === 'string' ? raw.image.trim() : '',
       imageCredit: cleanValue(raw.imageCredit),
       licence: cleanValue(raw.licence),
+      licenceUrl: typeof raw.licenceUrl === 'string' ? raw.licenceUrl.trim() : '',
       museum: cleanValue(raw.museum),
       museumCountry: cleanValue(raw.museumCountry),
+      museumCity: cleanValue(raw.museumCity),
+      material: cleanValue(raw.material),
       findSpot: cleanValue(raw.findSpot),
       howFound: cleanValue(raw.howFound),
       journey: Array.isArray(raw.journey) ? raw.journey : [],
       history: cleanValue(raw.history),
+      originalHistory: typeof raw.originalHistory === 'string' ? raw.originalHistory.trim() : '',
+      isMachineTranslated: Boolean(raw.isMachineTranslated),
+      aboutSource: typeof raw.aboutSource === 'string' ? raw.aboutSource.trim() : '',
+      aboutSourceUrl: typeof raw.aboutSourceUrl === 'string' ? raw.aboutSourceUrl.trim() : '',
+      aboutLicence: typeof raw.aboutLicence === 'string' ? raw.aboutLicence.trim() : '',
+      aboutLicenceUrl: typeof raw.aboutLicenceUrl === 'string' ? raw.aboutLicenceUrl.trim() : '',
+      relatedLinks: Array.isArray(raw.relatedLinks) ? raw.relatedLinks : [],
       sourceUrl: typeof raw.sourceUrl === 'string' ? raw.sourceUrl.trim() : '',
     });
   }

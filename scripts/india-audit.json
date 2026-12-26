@@ -1,0 +1,30 @@
+{
+  "candidates": 450,
+  "excludedTypeOrTitle": 0,
+  "skippedBadLabel": 0,
+  "skippedMuseumCap": 270,
+  "skippedLicenceOrCommons": 2,
+  "skippedImageFailed": 0,
+  "withWikipediaSummary": 14,
+  "withoutWikipediaSummary": 66,
+  "doubtful": [
+    {
+      "id": "wd-Q117337594",
+      "name": "Sculptures at Albert Hall Museum",
+      "museum": "Albert Hall Museum",
+      "reason": "Missing both Wikipedia article and specific Wikidata object type"
+    },
+    {
+      "id": "wd-Q117337753",
+      "name": "Egyptian Canopic Chest",
+      "museum": "Albert Hall Museum",
+      "reason": "Missing both Wikipedia article and specific Wikidata object type"
+    },
+    {
+      "id": "wd-Q117475620",
+      "name": "Maharaja Man Singh's Holi Procession",
+      "museum": "Mehrangarh Museum Trust",
+      "reason": "Missing both Wikipedia article and specific Wikidata object type"
+    }
+  ]
+}

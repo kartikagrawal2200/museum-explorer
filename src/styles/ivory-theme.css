@@ -1,0 +1,1145 @@
+/* =========================================================
+   IVORY GALLERY — Complete Light Museum Theme Override
+   Uses variables.css everywhere; zero dark leftovers.
+   ========================================================= */
+
+/* Global Base & Scrollbar */
+html,
+body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+  scrollbar-color: var(--line) var(--bg);
+}
+
+body::before {
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 12%, rgba(36, 64, 142, 0.045) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 85% 22%, rgba(217, 213, 203, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 55% at 50% 92%, rgba(36, 64, 142, 0.035) 0%, transparent 65%),
+    var(--bg) !important;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border: 2px solid var(--bg);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Headings */
+h1, h2, h3,
+.hero-headline,
+.story-display-heading,
+.story-timeline-title,
+.story-feature-title,
+.gw-title,
+.gw-mobile-title,
+.ed-display-title,
+.ed-row-heading,
+.ed-terms-title,
+.ed-group-title,
+.ed-ex-title,
+.brand-title,
+.cinematic-intro-title,
+.item-page-title,
+.profile-title {
+  font-family: var(--font-serif) !important;
+  color: var(--text) !important;
+}
+
+/* Sticky Navigation & Hairline Accent */
+.site-header {
+  background: rgba(247, 245, 240, 0.92) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.header-accent-stripe {
+  height: 2px !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(36, 64, 142, 0.25) 18%,
+    var(--accent) 50%,
+    rgba(36, 64, 142, 0.25) 82%,
+    transparent 100%
+  ) !important;
+}
+
+.brand-mark {
+  color: var(--accent) !important;
+}
+
+.site-nav,
+.site-nav a,
+.site-nav .nav-btn,
+.nav-lang-btn,
+.nav-search-btn {
+  color: var(--text-body) !important;
+}
+
+.site-nav a:hover,
+.site-nav a.active,
+.site-nav .nav-btn:hover,
+.nav-lang-btn:hover,
+.nav-search-btn:hover {
+  color: var(--accent) !important;
+}
+
+.site-nav a::after,
+.site-nav .nav-btn::after {
+  background: var(--accent) !important;
+}
+
+.nav-lang-btn,
+.nav-search-btn {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.nav-lang-btn:hover,
+.nav-search-btn:hover {
+  background: var(--accent-soft) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Language Selector Panel */
+.lang-menu {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.lang-search {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.lang-option {
+  color: var(--text-body) !important;
+}
+
+.lang-option:hover,
+.lang-option:focus-visible {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+.lang-option.is-active {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+.lang-add-btn,
+.lang-remove-btn {
+  background: var(--bg) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text-body) !important;
+}
+
+.lang-add-btn:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* Cinematic Opening Intro Curtain */
+.cinematic-intro {
+  background: var(--bg) !important;
+}
+
+.cinematic-intro-line {
+  background: linear-gradient(90deg, transparent, var(--accent), transparent) !important;
+}
+
+.cinematic-intro-sub {
+  color: var(--accent) !important;
+}
+
+/* Hero Section — Airy Museum Daylight Spotlight */
+.cinematic-hero,
+.hero-section {
+  background: var(--bg) !important;
+}
+
+.hero-spotlight-cone {
+  background:
+    radial-gradient(ellipse 52% 65% at 50% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(36, 64, 142, 0.045) 48%, transparent 76%),
+    radial-gradient(ellipse 75% 55% at 50% 54%, rgba(255, 255, 255, 0.65) 0%, transparent 72%) !important;
+}
+
+.hero-cursor-spotlight {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 42%),
+    rgba(36, 64, 142, 0.085) 0%,
+    rgba(255, 255, 255, 0.35) 38%,
+    transparent 70%
+  ) !important;
+}
+
+.hero-ambient-glow {
+  background: radial-gradient(
+    circle at calc(50% + var(--mx, 0) * 14%) calc(48% + var(--my, 0) * 10%),
+    rgba(36, 64, 142, 0.05),
+    transparent 45%
+  ) !important;
+}
+
+.hero-eyebrow,
+.story-eyebrow {
+  color: var(--accent) !important;
+}
+
+.hero-headline {
+  text-shadow: none !important;
+}
+
+.hero-subtitle,
+.story-lead,
+.ed-lead,
+.ed-body {
+  color: var(--muted) !important;
+}
+
+/* Primary Buttons */
+.hero-cta,
+.story-btn-gold,
+.modal-open-link,
+.featured-btn-primary {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(36, 64, 142, 0.18) !important;
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible,
+.story-btn-gold:hover,
+.modal-open-link:hover,
+.featured-btn-primary:hover {
+  background: var(--accent-hover) !important;
+  color: #ffffff !important;
+  box-shadow: 0 14px 30px rgba(36, 64, 142, 0.25) !important;
+}
+
+.story-btn-outline,
+.btn-secondary,
+.modal-cancel-btn,
+.zoom-btn {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.story-btn-outline:hover,
+.btn-secondary:hover,
+.modal-cancel-btn:hover,
+.zoom-btn:hover:not(:disabled) {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+/* Floating Hero Framed Cards */
+.cinematic-float-card,
+.hero-float-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.cinematic-float-card .hero-float-img-wrap,
+.hero-float-img-wrap {
+  background: radial-gradient(circle at 50% 42%, var(--pedestal-center) 0%, var(--pedestal) 100%) !important;
+}
+
+.cinematic-float-card .hero-float-caption,
+.hero-float-caption {
+  color: var(--text-body) !important;
+}
+
+.hero-float-dot {
+  color: var(--accent) !important;
+}
+
+.cinematic-float-card:hover,
+.hero-float-card:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 22px 48px rgba(36, 64, 142, 0.16) !important;
+}
+
+/* Ocean Waves on Ivory */
+.wave-layer-back path {
+  fill: rgba(36, 64, 142, 0.08) !important;
+}
+
+.wave-layer-mid path {
+  fill: rgba(36, 64, 142, 0.13) !important;
+}
+
+.wave-layer-front path {
+  fill: var(--bg) !important;
+}
+
+.wave-cursor-ripple {
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(36, 64, 142, 0.22) 0%,
+    rgba(36, 64, 142, 0.08) 45%,
+    transparent 74%
+  ) !important;
+}
+
+/* Scroll Progress, Chapter Links & Back to Top */
+.story-progress-track {
+  background: rgba(28, 34, 48, 0.06) !important;
+}
+
+.story-progress-bar {
+  background: var(--accent) !important;
+}
+
+.chapter-nav-btn {
+  color: var(--muted) !important;
+}
+
+.chapter-nav-label {
+  text-shadow: none !important;
+}
+
+.chapter-nav-btn:hover,
+.chapter-nav-btn.is-active {
+  color: var(--accent) !important;
+}
+
+.chapter-nav-dot {
+  border-color: rgba(36, 64, 142, 0.45) !important;
+}
+
+.chapter-nav-btn.is-active .chapter-nav-dot {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.back-to-top-btn {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.back-to-top-btn:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* Story Intro & Gallery Walk */
+.story-chapter,
+.cinematic-intro-band,
+.story-timeline-section,
+.gallery-walk-section,
+.story-featured-wrap,
+.ed-page,
+.ed-banner,
+.ed-terms-header,
+.ed-stats-band {
+  background: var(--bg) !important;
+  border-color: var(--line) !important;
+}
+
+.story-timeline-section,
+.ed-stats-band {
+  background: var(--surface) !important;
+}
+
+.gw-spotlight {
+  background:
+    radial-gradient(ellipse 46% 65% at 32% 48%, rgba(255, 255, 255, 0.9) 0%, rgba(36, 64, 142, 0.04) 55%, transparent 74%) !important;
+}
+
+.gw-stage,
+.gw-image-slide,
+.gw-mobile-img-wrap,
+.ed-gold-frame,
+.ed-ex-img-wrap,
+.story-timeline-img-wrap,
+.story-feature-frame,
+.card-image-wrap,
+.category-tile-img-wrap,
+.museum-card-img-wrap,
+.featured-media,
+.modal-image-wrap,
+.zoom-viewport,
+.item-left-pane {
+  background: radial-gradient(circle at 50% 42%, var(--pedestal-center) 0%, var(--pedestal) 100%) !important;
+  border-color: var(--line) !important;
+}
+
+.gw-stage,
+.ed-gold-frame {
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.gw-description,
+.story-timeline-meta,
+.story-feature-desc,
+.card-description,
+.featured-description,
+.detail-description,
+.timeline-event,
+.credits-list dd,
+.original-record-list dd,
+.modal-facts dd,
+.ed-ex-count {
+  color: var(--text-body) !important;
+}
+
+.gw-meta,
+.story-era-tag,
+.story-feature-meta,
+.story-stat-label,
+.ed-stat-label,
+.ed-source-count,
+.ed-toc-num,
+.ed-terms-num,
+.ed-group-count,
+.ed-ex-cta,
+.card-link,
+.inline-accent-link,
+.timeline-date {
+  color: var(--accent) !important;
+}
+
+.gw-dot {
+  background: var(--line) !important;
+}
+
+.gw-dot.is-active {
+  background: var(--accent) !important;
+}
+
+.gw-scroll-hint {
+  color: var(--muted) !important;
+}
+
+/* All Cards & Surfaces */
+.object-card,
+.story-timeline-card,
+.gw-mobile-card,
+.category-tile,
+.featured-banner,
+.detail-section,
+.profile-header,
+.filter-bar,
+.museums-filter-bar,
+.museum-card,
+.ed-exhibition-row,
+.empty-state,
+.modal-square,
+.modal-body,
+.item-left-top,
+.step-placeholder {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow);
+}
+
+.object-card:hover,
+.museum-card:hover,
+.story-timeline-card:hover,
+.category-tile:hover,
+.category-tile.is-active,
+.ed-exhibition-row:hover {
+  background: var(--surface-hover) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 18px 38px rgba(36, 64, 142, 0.12) !important;
+}
+
+.card-label {
+  color: var(--text) !important;
+}
+
+.card-period,
+.card-museum,
+.section-meta,
+.filter-status,
+.load-status,
+.ed-caption,
+.terms-updated,
+.detail-heading,
+.detail-facts-grid dt,
+.credits-list dt,
+.original-record-list dt,
+.modal-facts dt,
+.timeline-event-muted,
+.muted-note,
+.zoom-hint,
+.footer-note,
+.footer-heading {
+  color: var(--muted) !important;
+}
+
+.card-title,
+.ed-source-name,
+.museum-card-title,
+.detail-facts-grid dd {
+  color: var(--text) !important;
+}
+
+/* Inputs, Selects & Clear Button */
+.filter-input,
+.filter-select,
+.museums-search-input,
+.museums-country-select {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--line) !important;
+}
+
+.filter-input:focus,
+.filter-select:focus,
+.museums-search-input:focus,
+.museums-country-select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.filter-clear-btn {
+  color: var(--accent) !important;
+  border-color: rgba(36, 64, 142, 0.35) !important;
+}
+
+.filter-clear-btn:hover:not(:disabled) {
+  background: var(--accent-soft) !important;
+}
+
+/* Modal & Timeline & Chips */
+.modal-backdrop {
+  background: rgba(28, 34, 48, 0.45) !important;
+}
+
+.modal-close {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+.modal-body {
+  border-left-color: var(--line) !important;
+}
+
+.timeline {
+  border-left-color: var(--line) !important;
+}
+
+.timeline-dot {
+  background: var(--accent) !important;
+  border-color: var(--surface) !important;
+}
+
+.story-timeline::before {
+  background: linear-gradient(180deg, transparent 0%, var(--line) 10%, var(--line) 90%, transparent 100%) !important;
+}
+
+.story-timeline-node {
+  background: var(--accent) !important;
+  box-shadow: 0 0 0 6px var(--accent-soft) !important;
+}
+
+.info-chip {
+  background: var(--bg) !important;
+  border-color: var(--line) !important;
+  color: var(--text-body) !important;
+}
+
+.info-chip-link:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.translated-badge {
+  background: var(--accent-soft) !important;
+  border-color: rgba(36, 64, 142, 0.32) !important;
+  color: var(--accent) !important;
+}
+
+/* Terms & Directory Dividers & Sidebar */
+.ed-terms-section,
+.ed-group-header,
+.ed-source-row,
+.story-stats-grid,
+.item-shell,
+.item-left-pane {
+  border-color: var(--line) !important;
+}
+
+.ed-toc-link {
+  color: var(--muted) !important;
+}
+
+.ed-toc-link:hover,
+.ed-toc-link.is-active {
+  color: var(--accent) !important;
+  border-left-color: var(--accent) !important;
+}
+
+/* Focus rings everywhere for keyboard accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.footer-title {
+  color: var(--text) !important;
+}
+
+.footer-link-row a {
+  color: var(--text-body) !important;
+}
+
+.footer-link-row a:hover {
+  color: var(--accent) !important;
+}
+
+/* Comfortable body text across desktop & mobile */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+}
+
+/* =========================================================
+   IVORY THEME HARD-CLEANUP PATCH
+   Removes ALL remaining dark cards, foggy blur, glare & wraps
+   ========================================================= */
+
+/* Plain serene ivory hero — NO foggy spotlight glare or blur */
+.hero-spotlight-cone,
+.hero-cursor-spotlight,
+.hero-ambient-glow {
+  display: none !important;
+}
+
+.cinematic-hero,
+.hero-section {
+  background: var(--bg) !important;
+}
+
+/* Keep headline balanced so "way" NEVER wraps alone */
+.hero-content {
+  max-width: 820px !important;
+  z-index: 6 !important;
+}
+
+.hero-headline {
+  font-size: clamp(2.65rem, 5.6vw, 4.75rem) !important;
+  line-height: 1.06 !important;
+  text-wrap: balance;
+  color: var(--text) !important;
+}
+
+/* Keep floating objects clear of central title & remove blur */
+.hero-float-slot.is-far .cinematic-float-card,
+.hero-float-slot.is-near .cinematic-float-card,
+.cinematic-float-card {
+  filter: none !important;
+  opacity: 1 !important;
+  padding: 6px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 14px 32px rgba(28, 34, 48, 0.1) !important;
+}
+
+.hero-float-slot.is-far .cinematic-float-card {
+  width: 132px !important;
+}
+
+.hero-float-slot.is-near .cinematic-float-card {
+  width: 164px !important;
+}
+
+.float-slot-1 { top: 9%; left: 3%; }
+.float-slot-2 { top: 44%; left: 2%; }
+.float-slot-3 { bottom: 18%; left: 7%; }
+.float-slot-4 { top: 6%; left: 16%; }
+.float-slot-5 { top: 6%; right: 16%; }
+.float-slot-6 { top: 10%; right: 3%; }
+.float-slot-7 { top: 44%; right: 2%; }
+.float-slot-8 { bottom: 18%; right: 7%; }
+
+/* Cards PURE WHITE all over with dark readable text — zero dark lower half */
+.card-body,
+.museum-card-body,
+.ed-ex-body,
+.story-timeline-body,
+.category-tile-body,
+.category-tile,
+.featured-content,
+.featured-banner,
+.object-card,
+.museum-card,
+.story-timeline-card,
+.ed-exhibition-row,
+.gw-mobile-card,
+.gw-details,
+.ed-section,
+.ed-alt-row,
+.ed-sources-section,
+.ed-source-row,
+.ed-terms-content,
+.ed-museums-main,
+.ed-country-group,
+.item-right-pane,
+.item-details-panel,
+.landing-main,
+.page-container {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Main page canvas stays warm ivory #f7f5f0 */
+.landing-main,
+.page-container,
+.item-right-pane,
+.item-details-panel,
+.ed-section,
+.ed-alt-row,
+.ed-sources-section,
+.ed-terms-content,
+.ed-museums-main,
+.ed-country-group,
+.gw-details,
+.category-section,
+.featured-section {
+  background: transparent !important;
+}
+
+/* Pure white card containers with crisp hairline borders */
+.object-card,
+.museum-card,
+.story-timeline-card,
+.category-tile,
+.featured-banner,
+.ed-exhibition-row,
+.gw-mobile-card,
+.detail-section,
+.profile-header,
+.filter-bar,
+.museums-filter-bar,
+.empty-state,
+.modal-square,
+.modal-body,
+.step-placeholder {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--line) !important;
+}
+
+/* Force crisp dark text on card lower halves & logo/nav */
+.brand-title,
+.site-nav a,
+.site-nav .nav-btn,
+.card-title,
+.museum-card-title,
+.ed-ex-title,
+.story-timeline-title,
+.category-tile-title,
+.featured-title,
+.footer-title,
+.section-title,
+.ed-group-title,
+.ed-source-name {
+  color: var(--text) !important;
+}
+
+.site-nav a:hover,
+.site-nav a.active,
+.site-nav .nav-btn:hover,
+.category-tile-count,
+.card-link,
+.story-link-gold,
+.ed-ex-cta,
+.ed-source-count,
+.ed-group-count,
+.featured-pill,
+.featured-btn-secondary:hover,
+.inline-accent-link,
+.back-link:hover,
+.footer-link-row a:hover {
+  color: var(--accent) !important;
+}
+
+.featured-pill {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.museum-card-cta {
+  background: var(--accent-soft) !important;
+  border-color: rgba(36, 64, 142, 0.32) !important;
+  color: var(--accent) !important;
+}
+
+.museum-card:hover .museum-card-cta {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: #ffffff !important;
+}
+
+.featured-arrow,
+.modal-close {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--text) !important;
+  box-shadow: 0 4px 14px rgba(28, 34, 48, 0.1) !important;
+}
+
+.featured-arrow:hover,
+.modal-close:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.featured-dot {
+  background: var(--line) !important;
+}
+
+.featured-dot.is-active {
+  background: var(--accent) !important;
+}
+
+/* Soft ivory image frames (never dark boxes) */
+.card-image-wrap,
+.museum-card-img-wrap,
+.category-tile-img-wrap,
+.ed-ex-img-wrap,
+.ed-gold-frame,
+.gw-stage,
+.gw-image-slide,
+.gw-mobile-img-wrap,
+.story-timeline-img-wrap,
+.story-feature-frame,
+.featured-media,
+.modal-image-wrap,
+.zoom-viewport,
+.item-left-pane {
+  background: #f0ede5 !important;
+  border-color: var(--line) !important;
+}
+
+/* Disable blurry far cards on smaller laptops too */
+@media (max-width: 1180px) {
+  .float-slot-4,
+  .float-slot-5 {
+    display: none;
+  }
+}
+
+/* Guarantee clean non-overlapping hero on mobile */
+@media (max-width: 768px) {
+  .hero-float-slot.is-far .cinematic-float-card,
+  .hero-float-slot.is-near .cinematic-float-card {
+    width: 96px !important;
+  }
+
+  .hero-float-img-wrap {
+    height: 70px !important;
+  }
+}
+
+/* =========================================================
+   REUSABLE MUSEUM EXPLORER LOGO
+   ========================================================= */
+.museum-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.museum-logo-icon {
+  width: 48px;
+  height: 48px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.museum-logo-text {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  color: #1c2230;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.footer-brand .museum-logo {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .museum-logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .museum-logo-text {
+    font-size: 24px;
+  }
+}
+
+/* =========================================================
+   ABOUT MUSEUM CARDS (cursor-light hover) & TERMS TOC ALIGN
+   ========================================================= */
+.ed-sources-list {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin-top: 22px !important;
+}
+
+.ed-source-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  text-decoration: none;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Soft cursor-following light inside the card */
+.ed-source-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--card-x, 50%) var(--card-y, 50%),
+    rgba(36, 64, 142, 0.085) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.22s ease;
+}
+
+.ed-source-card:hover,
+.ed-source-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(36, 64, 142, 0.12);
+  outline: none;
+}
+
+.ed-source-card:hover::before,
+.ed-source-card:focus-visible::before {
+  opacity: 1;
+}
+
+.ed-source-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ed-source-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ed-source-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.ed-source-count {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.ed-source-arrow {
+  display: inline-block;
+  font-size: 1rem;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.ed-source-card:hover .ed-source-arrow,
+.ed-source-card:focus-visible .ed-source-arrow {
+  transform: translateX(4px);
+}
+
+/* Terms "Contents": straight left-aligned column beside numbers */
+.ed-toc-grid {
+  display: grid !important;
+  grid-template-columns: 30px minmax(0, 1fr) !important;
+  align-items: start !important;
+  justify-content: start !important;
+  gap: 10px !important;
+  text-align: left !important;
+  padding: 8px 10px !important;
+  border-radius: 8px;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.ed-toc-grid .ed-toc-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--accent);
+}
+
+.ed-toc-grid .ed-toc-title {
+  line-height: 1.4;
+  text-align: left;
+}
+
+.ed-toc-grid:hover,
+.ed-toc-grid:focus-visible {
+  background: var(--accent-soft);
+  border-left-color: var(--accent);
+  color: var(--accent) !important;
+  transform: translateX(3px);
+  outline: none;
+}
+
+@media (max-width: 720px) {
+  .ed-sources-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-source-card,
+  .ed-source-arrow,
+  .ed-toc-grid {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .ed-source-card:hover,
+  .ed-source-card:focus-visible,
+  .ed-source-card:hover .ed-source-arrow,
+  .ed-toc-grid:hover {
+    transform: none !important;
+  }
+}
+
+/* =========================================================
+   RESULT COUNT PILL INSIDE SEARCH & FILTER BOXES
+   ========================================================= */
+.museums-filter-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.museums-filter-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+  gap: 14px;
+}
+
+.search-count-footer {
+  border-top: 1px solid var(--line);
+  padding: 12px 4px 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.count-pill strong {
+  font-weight: 700;
+}
+
+.search-empty-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.inline-reset-btn {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .museums-filter-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .museums-filter-controls .museums-clear-btn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .museums-filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .museums-filter-controls .museums-clear-btn {
+    grid-column: span 1;
+  }
+}

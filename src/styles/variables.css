@@ -1,0 +1,43 @@
+/* =========================================================
+   IVORY GALLERY — Single Source of Truth CSS Variables
+   ========================================================= */
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --text: #1c2230;
+  --muted: #5d6475;
+  --accent: #24408e;
+  --line: #d9d5cb;
+
+  /* Derived gallery tokens built from the 6 core variables */
+  --surface-hover: #fcfbf8;
+  --pedestal: #f0ede5;
+  --pedestal-center: #faf8f3;
+  --accent-hover: #1b3270;
+  --accent-soft: rgba(36, 64, 142, 0.08);
+  --accent-tint: rgba(36, 64, 142, 0.14);
+  --border: var(--line);
+  --border-hover: var(--accent);
+  --text-body: #32394a;
+  --text-muted: var(--muted);
+  --shadow: 0 12px 32px rgba(28, 34, 48, 0.08);
+  --shadow-lg: 0 22px 54px rgba(28, 34, 48, 0.12);
+
+  /* Typography with Hindi (Devanagari) & Tamil fallbacks */
+  --font-serif: 'Cormorant Garamond', 'Noto Sans Devanagari', 'Noto Sans Tamil', Georgia, serif;
+  --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Legacy aliases mapped cleanly onto Ivory Gallery variables */
+  --story-bg: var(--bg);
+  --story-surface: var(--surface);
+  --story-ivory: var(--text);
+  --story-ivory-muted: var(--muted);
+  --story-gold: var(--accent);
+  --story-gold-bright: var(--accent-hover);
+  --story-border: var(--line);
+  --cine-black: var(--bg);
+  --cine-charcoal: var(--surface);
+  --cine-ivory: var(--text);
+  --cine-gold: var(--accent);
+  --cine-gold-bright: var(--accent-hover);
+}

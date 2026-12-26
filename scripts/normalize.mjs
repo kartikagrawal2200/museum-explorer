@@ -30,7 +30,8 @@ export function orNotRecorded(value) {
 }
 
 /**
- * Maps a museum's raw object type into one of the 6 Museum Explorer categories:
+ * Maps a museum's raw object type (and optionally its title as a fallback)
+ * into one of the 6 Museum Explorer categories:
  * - Sculpture
  * - Vessels
  * - Weapons and Armour
@@ -38,25 +39,29 @@ export function orNotRecorded(value) {
  * - Textiles
  * - Other
  */
-export function categorizeType(rawType) {
-  const t = cleanText(rawType).toLowerCase();
-  if (!t || t === 'not recorded') return 'Other';
-  if (/sculpture|statue|relief|bronze|bust|figurine|mask|stone-sculpture|metal-sculpture/.test(t)) {
-    return 'Sculpture';
-  }
-  if (/\bpottery\b|\bceramic|\bvessel|\bvase|\bbowl|\bjar\b|\bdish\b|\bcup\b|\bplate\b|\btiles?\b|\bporcelain\b|\bearthenware\b|\bstoneware\b|\bceladon\b|\bterracotta\b|\blacquer\b|\burn\b|\bamphora\b|\bjade\b/.test(t)) {
-    return 'Vessels';
-  }
-  if (/weapon|armor|armour|sword|dagger|spear|shield|helmet|bow|arrow|mace|axe|gun|pistol|blade|harness|mail/.test(t)) {
-    return 'Weapons and Armour';
-  }
-  if (/coin|jewel|jewelry|jewellery|amulet|scarab|ring|bracelet|necklace|earring|brooch|buckle|pendant|diadem|crown|seal|gold and silver|metalwork|ornament/.test(t)) {
-    return 'Coins, Jewellery and Amulets';
-  }
-  if (/textile|carpet|rug|tapestry|fabric|silk|cloth|embroidery|garment|robe|weaving/.test(t)) {
-    return 'Textiles';
-  }
-  return 'Other';
+export function categorizeType(rawType, fallbackName = '') {
+  const match = (value) => {
+    const t = cleanText(value).toLowerCase();
+    if (!t || t === 'not recorded') return null;
+    if (/\b(sculpture|statue|relief|bronze|bust|figurine|mask|stone-sculpture|metal-sculpture|skulptur|idol)\b/.test(t)) {
+      return 'Sculpture';
+    }
+    if (/\b(pottery|ceramic\w*|vessel\w*|vase\w*|bowl\w*|pot|jar|dish|cup|plate|tiles?|porcelain|earthenware|stoneware|celadon|terracotta|lacquer|urn|amphora|jade|kärl|kruka|skål)\b/.test(t)) {
+      return 'Vessels';
+    }
+    if (/\b(weapon\w*|armor|armour|sword\w*|dagger\w*|spear\w*|shield\w*|helmet\w*|bow|arrow|mace|axe|gun|pistol|blade|harness|mail|knife|golok|dolk|svärd|vapen|rustning\w*)\b/.test(t)) {
+      return 'Weapons and Armour';
+    }
+    if (/\b(coin\w*|aureus|denarius|medallion\w*|jewel\w*|amulet\w*|scarab\w*|ring|bracelet\w*|armband\w*|necklace\w*|earring\w*|brooch\w*|buckle\w*|pendant\w*|diadem|crown|seal|gold and silver|metalwork|ornament\w*)\b/.test(t)) {
+      return 'Coins, Jewellery and Amulets';
+    }
+    if (/\b(textile\w*|carpet\w*|rug\w*|tapestry|fabric|silk|cloth|embroidery|garment|robe|weaving)\b/.test(t)) {
+      return 'Textiles';
+    }
+    return null;
+  };
+
+  return match(rawType) || match(fallbackName) || 'Other';
 }
 
 /**
@@ -67,7 +72,7 @@ export function categorizeType(rawType) {
  */
 export function normalizeItem(raw) {
   const originalType = orNotRecorded(raw.originalType || raw.type);
-  const category = categorizeType(originalType);
+  const category = categorizeType(originalType, raw.name || '');
   const journey = Array.isArray(raw.journey)
     ? raw.journey
         .map((step) => ({

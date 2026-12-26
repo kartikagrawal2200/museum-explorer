@@ -4,7 +4,7 @@ A clean, fast web app for exploring historical objects from open-access museum c
 
 **Live site:** https://museum-explorer-two.vercel.app/
 
-> Currently, the live site includes **100 verified historical objects** from **The Metropolitan Museum of Art** (50) and the **Cleveland Museum of Art** (50). Support for **Europeana** (European museums) is planned next once a project key is added.
+> Currently, the live site includes **178 verified historical objects** from **The Metropolitan Museum of Art** (50), the **Cleveland Museum of Art** (50), and **Indian museums via Wikidata & Wikimedia Commons** (78). Support for **Europeana** (European museums) is planned next once a project key is ready.
 
 ---
 
@@ -160,7 +160,8 @@ Because `.env` is listed in `.gitignore`, your key stays only on your computer a
 | --- | --- | --- | --- |
 | **The Metropolitan Museum of Art** | Active (50 objects) | **CC0 1.0 (Public Domain)** | [metmuseum.github.io](https://metmuseum.github.io/) |
 | **Cleveland Museum of Art** | Active (50 objects) | **CC0 1.0 (Public Domain)** | [openaccess-api.clevelandart.org](https://openaccess-api.clevelandart.org/) |
-| **Europeana** | Planned (waiting for Project key) | Open / Reusable (CC0, PDM, CC BY, CC BY-SA) | [pro.europeana.eu/page/apis](https://pro.europeana.eu/page/apis) |
+| **Indian Museums (Wikidata & Wikimedia Commons)** | Active (78 objects) | Free licences (CC0, PD, CC BY, CC BY-SA) | [query.wikidata.org](https://query.wikidata.org/) |
+| **Europeana** | Planned (waiting for Project key; `europeana-items.json` is empty) | Open / Reusable (CC0, PDM, CC BY, CC BY-SA) | [pro.europeana.eu/page/apis](https://pro.europeana.eu/page/apis) |
 | **Art Institute of Chicago** | Script ready (`aic-items.json` is empty) | CC0 1.0 (Public Domain) | [api.artic.edu/docs](https://api.artic.edu/docs/) |
 | **Manual entries (`manual-items.json`)** | Ready for non-API museums (e.g. Indian museums) | Verified per item | — |
 

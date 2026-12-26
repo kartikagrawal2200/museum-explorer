@@ -1,0 +1,546 @@
+/* =========================================================
+   PREMIUM SCROLLING STORY THEME (Chapters 1–4)
+   Deep charcoal · Warm ivory · Soft gold · Cormorant Garamond
+   ========================================================= */
+/* Scroll Progress Bar */
+.story-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.story-progress-bar {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--story-gold) 50%, #4fa39b 100%);
+  will-change: transform;
+}
+
+/* Right-edge Chapter Links (desktop) */
+.chapter-nav {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.chapter-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  cursor: pointer;
+  color: rgba(244, 239, 228, 0.45);
+  transition: color 0.2s ease;
+}
+
+.chapter-nav-btn:hover,
+.chapter-nav-btn.is-active {
+  color: var(--story-gold-bright);
+}
+
+.chapter-nav-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.chapter-nav:hover .chapter-nav-label,
+.chapter-nav-btn.is-active .chapter-nav-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.chapter-nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 64, 142, 0.22);
+  background: transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.chapter-nav-btn.is-active .chapter-nav-dot {
+  background: var(--story-gold);
+  border-color: var(--story-gold);
+  transform: scale(1.25);
+}
+
+/* Back to top button */
+.back-to-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 45;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 64, 142, 0.22);
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  color: var(--story-ivory);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top-btn:hover {
+  border-color: var(--story-gold-bright);
+  color: var(--story-gold-bright);
+  transform: translateY(-2px);
+}
+
+/* Chapter 1 Hero editorial serif refinement */
+.hero-headline {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.85rem, 6.2vw, 5.1rem);
+  color: var(--story-ivory);
+  letter-spacing: -0.015em;
+}
+
+.hero-eyebrow {
+  color: var(--story-gold);
+  letter-spacing: 0.2em;
+}
+
+.hero-cta {
+  background: var(--story-gold);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(36, 64, 142, 0.22);
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  background: var(--story-gold-bright);
+  box-shadow: 0 16px 36px rgba(36, 64, 142, 0.22);
+}
+
+/* Shared editorial story bands */
+.story-chapter {
+  position: relative;
+  padding: clamp(88px, 12vw, 148px) 28px;
+  background: var(--story-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.story-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.story-eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--story-gold);
+}
+
+.story-display-heading {
+  margin: 0 0 22px;
+  max-width: 18ch;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 4.8vw, 4.05rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--story-ivory);
+}
+
+.story-lead {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.35vw, 1.16rem);
+  line-height: 1.72;
+  color: var(--story-ivory-muted);
+}
+
+/* Chapter 2: Intro & real stats */
+.story-intro {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(36, 64, 142, 0.22) 0%, transparent 70%),
+    var(--story-bg);
+}
+
+.story-stats-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  border-top: 1px solid var(--story-border);
+  border-bottom: 1px solid var(--story-border);
+  padding: 36px 0;
+}
+
+.story-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.story-stat-num {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--story-ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.story-stat-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--story-gold);
+}
+
+/* Chapter 3: Journey through time timeline */
+.story-timeline-section {
+  background: var(--surface);
+}
+
+.story-timeline {
+  list-style: none;
+  margin: 64px 0 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.story-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(36, 64, 142, 0.22) 10%,
+    rgba(36, 64, 142, 0.22) 90%,
+    transparent 100%
+  );
+  transform: translateX(-50%);
+}
+
+.story-timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 56px;
+}
+
+.story-timeline-node {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--story-gold);
+  box-shadow: 0 0 0 6px rgba(36, 64, 142, 0.22);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.story-timeline-card-wrap {
+  grid-column: 1;
+}
+
+.story-timeline-row.is-reversed .story-timeline-card-wrap {
+  grid-column: 2;
+}
+
+.story-timeline-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  background: var(--story-surface);
+  border: 1px solid var(--story-border);
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.story-timeline-card:hover,
+.story-timeline-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--story-gold-bright);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  outline: none;
+}
+
+.story-timeline-img-wrap {
+  background: var(--pedestal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.story-timeline-img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+}
+
+.story-timeline-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.story-era-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--story-gold);
+}
+
+.story-era-count {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.story-timeline-title {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--story-ivory);
+}
+
+.story-timeline-meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--story-ivory-muted);
+}
+
+.story-link-gold {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--story-gold-bright);
+}
+
+/* Chapter 4: Full-screen Featured Object per category */
+.story-featured-wrap {
+  background: var(--story-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.story-featured-intro {
+  padding: clamp(88px, 11vw, 132px) 28px 32px;
+}
+
+.story-fullscreen-feature {
+  min-height: 92svh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 48px 28px 80px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.story-fullscreen-feature.is-alt .story-feature-media {
+  order: 2;
+}
+
+.story-feature-frame {
+  aspect-ratio: 4 / 3;
+  background: var(--pedestal);
+  border: 1px solid var(--story-border);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+}
+
+.story-feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.story-feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.story-feature-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--story-ivory);
+}
+
+.story-feature-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--story-gold);
+  letter-spacing: 0.03em;
+}
+
+.story-feature-desc {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--story-ivory-muted);
+  max-width: 52ch;
+}
+
+.story-feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.story-btn-gold {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--story-gold);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.story-btn-gold:hover {
+  background: var(--story-gold-bright);
+  transform: translateY(-2px);
+}
+
+.story-btn-outline {
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--story-border);
+  color: var(--story-ivory);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.story-btn-outline:hover {
+  border-color: var(--story-gold-bright);
+  color: var(--story-gold-bright);
+}
+
+/* Responsive simplifications */
+@media (max-width: 1080px) {
+  .chapter-nav {
+    display: none;
+  }
+
+  .story-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .story-timeline::before {
+    left: 16px;
+    transform: none;
+  }
+
+  .story-timeline-row {
+    grid-template-columns: 1fr;
+    padding-left: 44px;
+    gap: 20px;
+  }
+
+  .story-timeline-node {
+    left: 16px;
+    transform: translate(-50%, -50%);
+  }
+
+  .story-timeline-card-wrap,
+  .story-timeline-row.is-reversed .story-timeline-card-wrap {
+    grid-column: 1;
+  }
+
+  .story-fullscreen-feature {
+    min-height: auto;
+    grid-template-columns: 1fr;
+    padding: 40px 20px 64px;
+  }
+
+  .story-fullscreen-feature.is-alt .story-feature-media {
+    order: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .story-chapter {
+    padding: 64px 18px;
+  }
+
+  .story-timeline-card {
+    grid-template-columns: 1fr;
+  }
+
+  .story-timeline-img {
+    height: 180px;
+  }
+
+  .back-to-top-btn {
+    right: 14px;
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-progress-bar,
+  .chapter-nav-dot,
+  .story-timeline-card,
+  .story-btn-gold {
+    transition: none !important;
+  }
+}
