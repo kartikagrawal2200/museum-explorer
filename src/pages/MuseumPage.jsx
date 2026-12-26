@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import ItemGrid from '../components/ItemGrid.jsx';
 import ItemModal from '../components/ItemModal.jsx';
 import { getAllItems } from '../utils/loadItems.js';
@@ -7,12 +7,22 @@ import { shortCategoryLabel } from '../utils/formatItem.js';
 
 export default function MuseumPage() {
   const { name } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const museumName = name ? decodeURIComponent(name) : '';
+  const originFilter = searchParams.get('country') || '';
   const [selectedItem, setSelectedItem] = useState(null);
 
-  const items = useMemo(
+  const allMuseumItems = useMemo(
     () => getAllItems().filter((item) => item.museum === museumName),
     [museumName]
+  );
+
+  const items = useMemo(
+    () =>
+      originFilter
+        ? allMuseumItems.filter((item) => item.country === originFilter)
+        : allMuseumItems,
+    [allMuseumItems, originFilter]
   );
 
   const summary = useMemo(() => {
@@ -108,10 +118,26 @@ export default function MuseumPage() {
 
       <section>
         <div className="section-header">
-          <h2 className="section-title">Objects at {museumName}</h2>
-          <span className="section-meta">
+          <h2 className="section-title">
+            {originFilter
+              ? `Objects from ${originFilter} at ${museumName}`
+              : `Objects at ${museumName}`}
+          </h2>
+          <div className="section-meta">
             {items.length} {items.length === 1 ? 'object' : 'objects'}
-          </span>
+            {originFilter && (
+              <>
+                {' · '}
+                <button
+                  type="button"
+                  className="inline-accent-btn"
+                  onClick={() => setSearchParams({})}
+                >
+                  Show all {allMuseumItems.length} objects
+                </button>
+              </>
+            )}
+          </div>
         </div>
         <ItemGrid items={items} onSelect={setSelectedItem} />
       </section>

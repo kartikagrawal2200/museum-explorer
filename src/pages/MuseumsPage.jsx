@@ -2,60 +2,99 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RevealOnScroll } from '../components/RevealOnScroll.jsx';
 import { getAllItems } from '../utils/loadItems.js';
+import { getCardImageUrl, handleImageFallback } from '../utils/formatItem.js';
 
 export default function MuseumsPage() {
   const allItems = useMemo(() => getAllItems(), []);
   const [search, setSearch] = useState('');
-  const [country, setCountry] = useState('');
+  const [locationFilter, setLocationFilter] = useState('');
+  const [originFilter, setOriginFilter] = useState('');
 
-  const museums = useMemo(() => {
-    const map = new Map();
+  // All object origin countries from the data, A to Z, with total object counts
+  const originCountries = useMemo(() => {
+    const counts = new Map();
     for (const item of allItems) {
-      const name = item.museum || 'Not recorded';
-      if (!map.has(name)) {
-        map.set(name, {
-          name,
-          country: item.museumCountry || 'Not recorded',
-          count: 0,
-          image: item.image || '',
-          sampleTitle: item.name,
-        });
-      }
-      const entry = map.get(name);
-      entry.count += 1;
-      if (!entry.image && item.image) {
-        entry.image = item.image;
-        entry.sampleTitle = item.name;
-      }
-      if (entry.country === 'Not recorded' && item.museumCountry !== 'Not recorded') {
-        entry.country = item.museumCountry;
-      }
+      if (!item.country || item.country === 'Not recorded') continue;
+      counts.set(item.country, (counts.get(item.country) || 0) + 1);
     }
-    return [...map.values()].sort((a, b) => a.country.localeCompare(b.country) || b.count - a.count || a.name.localeCompare(b.name));
+    return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [allItems]);
 
-  const countries = useMemo(() => {
-    const map = new Map();
-    for (const m of museums) {
-      map.set(m.country, (map.get(m.country) || 0) + 1);
+  // Build museum list (with matching counts when originFilter is active)
+  const { allMuseums, museumLocations } = useMemo(() => {
+    const locCounts = new Map();
+    const museumMap = new Map();
+
+    for (const item of allItems) {
+      const name = item.museum || 'Not recorded';
+      const loc = item.museumCountry || 'Not recorded';
+      if (!museumMap.has(name)) {
+        museumMap.set(name, {
+          name,
+          country: loc,
+          totalCount: 0,
+          count: 0,
+          image: item.image || '',
+          sampleItem: item,
+          originCounts: new Map(),
+        });
+      }
+      const entry = museumMap.get(name);
+      entry.totalCount += 1;
+      if (item.country && item.country !== 'Not recorded') {
+        entry.originCounts.set(
+          item.country,
+          (entry.originCounts.get(item.country) || 0) + 1
+        );
+      }
+      if (!entry.image && item.image) {
+        entry.image = item.image;
+        entry.sampleItem = item;
+      }
+      if (entry.country === 'Not recorded' && loc !== 'Not recorded') {
+        entry.country = loc;
+      }
     }
-    return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [museums]);
+
+    const list = [...museumMap.values()].sort(
+      (a, b) =>
+        a.country.localeCompare(b.country) ||
+        b.totalCount - a.totalCount ||
+        a.name.localeCompare(b.name)
+    );
+
+    for (const m of list) {
+      locCounts.set(m.country, (locCounts.get(m.country) || 0) + 1);
+    }
+
+    return {
+      allMuseums: list,
+      museumLocations: [...locCounts.entries()].sort((a, b) => a[0].localeCompare(b[0])),
+    };
+  }, [allItems]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return museums.filter((m) => {
-      if (country && m.country !== country) return false;
-      if (
-        q &&
-        !m.name.toLowerCase().includes(q) &&
-        !m.country.toLowerCase().includes(q)
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [museums, search, country]);
+    return allMuseums
+      .map((m) => {
+        const matchingCount = originFilter
+          ? m.originCounts.get(originFilter) || 0
+          : m.totalCount;
+        return { ...m, count: matchingCount };
+      })
+      .filter((m) => {
+        if (originFilter && m.count === 0) return false;
+        if (locationFilter && m.country !== locationFilter) return false;
+        if (
+          q &&
+          !m.name.toLowerCase().includes(q) &&
+          !m.country.toLowerCase().includes(q)
+        ) {
+          return false;
+        }
+        return true;
+      });
+  }, [allMuseums, search, locationFilter, originFilter]);
 
   const groupedByCountry = useMemo(() => {
     const groups = new Map();
@@ -66,10 +105,16 @@ export default function MuseumsPage() {
     return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [filtered]);
 
-  const hasFilters = Boolean(search.trim() || country);
+  const hasFilters = Boolean(search.trim() || locationFilter || originFilter);
+
+  const clearAll = () => {
+    setSearch('');
+    setLocationFilter('');
+    setOriginFilter('');
+  };
 
   const jumpToCountry = (name) => {
-    setCountry('');
+    setLocationFilter('');
     setTimeout(() => {
       document.getElementById(`country-group-${encodeURIComponent(name)}`)?.scrollIntoView({
         behavior: 'smooth',
@@ -90,43 +135,44 @@ export default function MuseumsPage() {
           <p className="story-eyebrow">EXHIBITION DIRECTORY</p>
           <h1 className="ed-display-title">Museums</h1>
           <p className="ed-lead">
-            Explore <strong>{museums.length}</strong>{' '}
-            {museums.length === 1 ? 'museum' : 'museums'} across{' '}
-            <strong>{countries.length}</strong>{' '}
-            {countries.length === 1 ? 'country' : 'countries'} represented in Museum Explorer.
+            Explore <strong>{allMuseums.length}</strong>{' '}
+            {allMuseums.length === 1 ? 'museum' : 'museums'} across{' '}
+            <strong>{museumLocations.length}</strong>{' '}
+            {museumLocations.length === 1 ? 'country' : 'countries'} represented in Museum
+            Explorer.
           </p>
         </div>
       </header>
 
       <div className="ed-inner ed-museums-layout">
-        {/* Sticky country list on the left */}
-        <aside className="ed-country-sidebar" aria-label="Jump to country">
-          <p className="ed-toc-heading">Countries</p>
+        {/* Sticky Museum location sidebar (horizontal swipeable chips on mobile) */}
+        <aside className="ed-country-sidebar" aria-label="Museum location">
+          <p className="ed-toc-heading">Museum location</p>
           <ul className="ed-toc-list">
             <li>
               <button
                 type="button"
-                className={`ed-toc-link ${!country ? 'is-active' : ''}`}
-                onClick={() => setCountry('')}
+                className={`ed-toc-link ${!locationFilter ? 'is-active' : ''}`}
+                onClick={() => setLocationFilter('')}
               >
-                <span>All countries</span>
-                <span className="ed-toc-num">{museums.length}</span>
+                <span>All</span>
+                <span className="ed-toc-num">{allMuseums.length}</span>
               </button>
             </li>
-            {countries.map(([c, count]) => (
-              <li key={c}>
+            {museumLocations.map(([loc, count]) => (
+              <li key={loc}>
                 <button
                   type="button"
-                  className={`ed-toc-link ${country === c ? 'is-active' : ''}`}
+                  className={`ed-toc-link ${locationFilter === loc ? 'is-active' : ''}`}
                   onClick={() => {
                     if (window.innerWidth < 900) {
-                      setCountry((prev) => (prev === c ? '' : c));
+                      setLocationFilter((prev) => (prev === loc ? '' : loc));
                     } else {
-                      jumpToCountry(c);
+                      jumpToCountry(loc);
                     }
                   }}
                 >
-                  <span>{c}</span>
+                  <span>{loc}</span>
                   <span className="ed-toc-num">{count}</span>
                 </button>
               </li>
@@ -134,38 +180,67 @@ export default function MuseumsPage() {
           </ul>
         </aside>
 
-        {/* Right directory with search, filter, and alternating horizontal exhibition rows */}
+        {/* Main directory */}
         <div className="ed-museums-main">
           <div className="museums-filter-card" role="search" aria-label="Search and filter museums">
-            <div className="museums-filter-controls">
-              <input
-                type="search"
-                className="museums-search-input"
-                placeholder="Search museums by name or country…"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              <select
-                aria-label="Filter museums by country"
-                className="museums-country-select"
-                value={country}
-                onChange={(e) => setCountry(e.target.value)}
-              >
-                <option value="">All countries</option>
-                {countries.map(([c]) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
+            <div className="museums-filter-controls museums-filter-controls-v2">
+              <div className="filter-field filter-field-search">
+                <label htmlFor="museum-search-input" className="filter-field-label">
+                  Search museums
+                </label>
+                <input
+                  id="museum-search-input"
+                  type="search"
+                  className="museums-search-input"
+                  placeholder="Search by museum name or location…"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <div className="filter-field filter-field-origin">
+                <label htmlFor="museum-origin-select" className="filter-field-label">
+                  Objects from
+                </label>
+                <select
+                  id="museum-origin-select"
+                  className="museums-origin-select"
+                  value={originFilter}
+                  onChange={(e) => setOriginFilter(e.target.value)}
+                >
+                  <option value="">All countries</option>
+                  {originCountries.map(([countryName, count]) => (
+                    <option key={countryName} value={countryName}>
+                      {countryName} ({count})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="filter-field filter-field-location">
+                <label htmlFor="museum-location-select" className="filter-field-label">
+                  Museum location
+                </label>
+                <select
+                  id="museum-location-select"
+                  className="museums-country-select"
+                  value={locationFilter}
+                  onChange={(e) => setLocationFilter(e.target.value)}
+                >
+                  <option value="">All locations</option>
+                  {museumLocations.map(([loc]) => (
+                    <option key={loc} value={loc}>
+                      {loc}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <button
                 type="button"
                 className="filter-clear-btn museums-clear-btn"
                 disabled={!hasFilters}
-                onClick={() => {
-                  setSearch('');
-                  setCountry('');
-                }}
+                onClick={clearAll}
               >
                 Clear filters
               </button>
@@ -178,28 +253,28 @@ export default function MuseumsPage() {
                   <button
                     type="button"
                     className="filter-clear-btn inline-reset-btn"
-                    onClick={() => {
-                      setSearch('');
-                      setCountry('');
-                    }}
+                    onClick={clearAll}
                   >
                     Clear filters
                   </button>
                 </div>
               ) : hasFilters ? (
                 <span className="count-pill">
-                  Showing <strong>{filtered.length}</strong> of <strong>{museums.length}</strong>{' '}
-                  {museums.length === 1 ? 'museum' : 'museums'}
+                  Showing <strong>{filtered.length}</strong> of{' '}
+                  <strong>{allMuseums.length}</strong>{' '}
+                  {allMuseums.length === 1 ? 'museum' : 'museums'}
+                  {originFilter ? ` with objects from ${originFilter}` : ''}
                 </span>
               ) : (
                 <span className="count-pill">
-                  <strong>{museums.length}</strong> {museums.length === 1 ? 'museum' : 'museums'}
+                  <strong>{allMuseums.length}</strong>{' '}
+                  {allMuseums.length === 1 ? 'museum' : 'museums'}
                 </span>
               )}
             </div>
           </div>
 
-          {groupedByCountry.length > 0 ? (
+          {groupedByCountry.length > 0 &&
             groupedByCountry.map(([countryName, list]) => (
               <section
                 key={countryName}
@@ -217,19 +292,25 @@ export default function MuseumsPage() {
                   {list.map((museum) => {
                     const isAlt = runningRowIndex % 2 === 1;
                     runningRowIndex += 1;
+                    const museumHref = originFilter
+                      ? `/museum/${encodeURIComponent(museum.name)}?country=${encodeURIComponent(originFilter)}`
+                      : `/museum/${encodeURIComponent(museum.name)}`;
+
                     return (
                       <RevealOnScroll key={museum.name}>
                         <Link
-                          to={`/museum/${encodeURIComponent(museum.name)}`}
+                          to={museumHref}
                           className={`ed-exhibition-row ${isAlt ? 'is-alt' : ''}`}
                         >
                           <div className="ed-ex-img-wrap">
-                            {museum.image && (
+                            {museum.sampleItem && (
                               <img
-                                src={museum.image}
-                                alt={`${museum.sampleTitle} at ${museum.name}`}
+                                src={getCardImageUrl(museum.sampleItem)}
+                                alt={`${museum.sampleItem.name} at ${museum.name}`}
                                 className="ed-ex-img"
                                 loading="lazy"
+                                decoding="async"
+                                onError={(e) => handleImageFallback(e, museum.sampleItem.image)}
                               />
                             )}
                           </div>
@@ -237,7 +318,8 @@ export default function MuseumsPage() {
                             <span className="story-eyebrow">{museum.country}</span>
                             <h3 className="ed-ex-title">{museum.name}</h3>
                             <p className="ed-ex-count">
-                              {museum.count} {museum.count === 1 ? 'object' : 'objects'} in collection
+                              {museum.count} {museum.count === 1 ? 'object' : 'objects'}
+                              {originFilter ? ` from ${originFilter}` : ' in collection'}
                             </p>
                             <span className="ed-ex-cta">
                               Explore museum <span aria-hidden="true">→</span>
@@ -249,23 +331,7 @@ export default function MuseumsPage() {
                   })}
                 </div>
               </section>
-            ))
-          ) : (
-            <div className="empty-state">
-              <h3>No museums match your filters</h3>
-              <p>Try a different search word or clear the country filter.</p>
-              <button
-                type="button"
-                className="btn-secondary"
-                onClick={() => {
-                  setSearch('');
-                  setCountry('');
-                }}
-              >
-                Clear filters
-              </button>
-            </div>
-          )}
+            ))}
         </div>
       </div>
     </main>
