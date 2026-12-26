@@ -1,4 +1,6 @@
-import { BrowserRouter, NavLink, Route, Routes, Link } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import ItemPage from './pages/ItemPage.jsx';
 import CountryPage from './pages/CountryPage.jsx';
@@ -8,20 +10,7 @@ import About from './pages/About.jsx';
 export default function App() {
   return (
     <BrowserRouter>
-      <header className="site-header">
-        <div className="site-header-inner">
-          <Link to="/" className="brand">
-            <span className="brand-title">Museum Explorer</span>
-            <span className="brand-subtitle">Open-access historical objects worldwide</span>
-          </Link>
-          <nav className="site-nav" aria-label="Main navigation">
-            <NavLink to="/" end>
-              Explore
-            </NavLink>
-            <NavLink to="/about">About</NavLink>
-          </nav>
-        </div>
-      </header>
+      <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -30,6 +19,8 @@ export default function App() {
         <Route path="/museum/:name" element={<MuseumPage />} />
         <Route path="/about" element={<About />} />
       </Routes>
+
+      <Footer />
     </BrowserRouter>
   );
 }

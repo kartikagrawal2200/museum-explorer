@@ -1,7 +1,11 @@
 import { useMemo, useState } from 'react';
+import HeroSection from '../components/HeroSection.jsx';
+import FeaturedSlider from '../components/FeaturedSlider.jsx';
+import CategoryTiles from '../components/CategoryTiles.jsx';
 import ItemGrid, { CountryCard } from '../components/ItemGrid.jsx';
 import ItemModal from '../components/ItemModal.jsx';
 import SearchFilter from '../components/SearchFilter.jsx';
+import { RevealOnScroll } from '../components/RevealOnScroll.jsx';
 import { getAllItems, getCountryProfiles } from '../utils/loadItems.js';
 import { getPeriodBucket, shortCategoryLabel } from '../utils/formatItem.js';
 
@@ -54,7 +58,7 @@ export default function Home() {
 
   const hasActiveFilters = Boolean(search.trim() || country || museum || category || period);
 
-  // Filters ALWAYS run across all 100 objects, never just the first 24 loaded.
+  // Filters ALWAYS search all 100 objects, never just the first 24 loaded.
   const filteredItems = useMemo(() => {
     const q = search.trim().toLowerCase();
     return allItems.filter((item) => {
@@ -84,88 +88,147 @@ export default function Home() {
     setVisibleCount(PAGE_SIZE);
   };
 
+  const scrollToObjects = () => {
+    document.getElementById('objects-section')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  };
+
+  const handleCategoryTileClick = (selectedCat) => {
+    setCategory(selectedCat);
+    setVisibleCount(PAGE_SIZE);
+    setTimeout(scrollToObjects, 40);
+  };
+
   return (
-    <main className="page-container">
-      {!hasActiveFilters && (
-        <section aria-labelledby="countries-heading">
-          <div className="section-header">
-            <h1 id="countries-heading" className="section-title">
-              Country Profiles
-            </h1>
-            <span className="section-meta">
-              Top {countryProfiles.length} countries by catalogued objects
-            </span>
+    <>
+      {/* 1. Full-screen Hero (kept as it is) */}
+      <HeroSection
+        items={allItems}
+        onSelectItem={setSelectedItem}
+        onExploreClick={() =>
+          document.getElementById('featured-section')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          })
+        }
+      />
+
+      <main className="page-container landing-main">
+        {/* 2. Large sliding banner of featured objects, one per category */}
+        <RevealOnScroll>
+          <div id="featured-section" className="scroll-anchor">
+            <FeaturedSlider items={allItems} onSelectItem={setSelectedItem} />
           </div>
+        </RevealOnScroll>
 
-          <div className="card-grid">
-            {countryProfiles.map((profile) => (
-              <CountryCard key={profile.country} profile={profile} />
-            ))}
+        {/* 3. Category tiles, each with its own accent colour */}
+        <RevealOnScroll>
+          <div className="landing-section">
+            <CategoryTiles
+              items={allItems}
+              activeCategory={category}
+              onSelectCategory={handleCategoryTileClick}
+            />
           </div>
-        </section>
-      )}
+        </RevealOnScroll>
 
-      <section aria-labelledby="objects-heading">
-        <div className="section-header">
-          <h2 id="objects-heading" className="section-title">
-            Historical Objects
-          </h2>
-          <span className="section-meta">
-            Showing {visibleItems.length} of {filteredItems.length}
-            {hasActiveFilters ? ` matching (from ${allItems.length} total)` : ' verified open-access objects'}
-          </span>
-        </div>
+        {/* 4. Historical Objects heading, then search & filters, then object cards */}
+        <RevealOnScroll>
+          <section
+            id="objects-section"
+            className="landing-section scroll-anchor"
+            aria-labelledby="objects-heading"
+          >
+            <div className="section-header">
+              <h2 id="objects-heading" className="section-title">
+                Historical Objects
+              </h2>
+              <span className="section-meta">
+                Showing {visibleItems.length} of {filteredItems.length}
+                {hasActiveFilters
+                  ? ` matching (from ${allItems.length} total)`
+                  : ' verified open-access objects'}
+              </span>
+            </div>
 
-        <SearchFilter
-          search={search}
-          onSearchChange={resetPaginationAnd(setSearch)}
-          country={country}
-          onCountryChange={resetPaginationAnd(setCountry)}
-          museum={museum}
-          onMuseumChange={resetPaginationAnd(setMuseum)}
-          category={category}
-          onCategoryChange={resetPaginationAnd(setCategory)}
-          period={period}
-          onPeriodChange={resetPaginationAnd(setPeriod)}
-          countries={filterOptions.countries}
-          museums={filterOptions.museums}
-          categories={filterOptions.categories}
-          periods={filterOptions.periods}
-          onClear={clearFilters}
-          hasActiveFilters={hasActiveFilters}
-          resultCount={filteredItems.length}
-          totalCount={allItems.length}
-        />
+            <SearchFilter
+              search={search}
+              onSearchChange={resetPaginationAnd(setSearch)}
+              country={country}
+              onCountryChange={resetPaginationAnd(setCountry)}
+              museum={museum}
+              onMuseumChange={resetPaginationAnd(setMuseum)}
+              category={category}
+              onCategoryChange={resetPaginationAnd(setCategory)}
+              period={period}
+              onPeriodChange={resetPaginationAnd(setPeriod)}
+              countries={filterOptions.countries}
+              museums={filterOptions.museums}
+              categories={filterOptions.categories}
+              periods={filterOptions.periods}
+              onClear={clearFilters}
+              hasActiveFilters={hasActiveFilters}
+              resultCount={filteredItems.length}
+              totalCount={allItems.length}
+            />
 
-        {visibleItems.length > 0 ? (
-          <ItemGrid items={visibleItems} onSelect={setSelectedItem} />
-        ) : (
-          <div className="empty-state">
-            <h3>No objects match your filters</h3>
-            <p>Try clearing one or more filters or searching with a shorter word.</p>
-            <button type="button" className="btn-secondary" onClick={clearFilters}>
-              Clear filters
-            </button>
-          </div>
-        )}
+            {visibleItems.length > 0 ? (
+              <ItemGrid items={visibleItems} onSelect={setSelectedItem} />
+            ) : (
+              <div className="empty-state">
+                <h3>No objects match your filters</h3>
+                <p>Try clearing one or more filters or searching with a shorter word.</p>
+                <button type="button" className="btn-secondary" onClick={clearFilters}>
+                  Clear filters
+                </button>
+              </div>
+            )}
 
-        {remaining > 0 && (
-          <div className="load-more-wrap">
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-            >
-              Load {Math.min(remaining, PAGE_SIZE)} more objects
-            </button>
-            <span className="load-status">
-              {visibleItems.length} of {filteredItems.length} loaded
-            </span>
-          </div>
-        )}
-      </section>
+            {remaining > 0 && (
+              <div className="load-more-wrap">
+                <button
+                  type="button"
+                  className="btn-secondary"
+                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                >
+                  Load {Math.min(remaining, PAGE_SIZE)} more objects
+                </button>
+                <span className="load-status">
+                  {visibleItems.length} of {filteredItems.length} loaded
+                </span>
+              </div>
+            )}
+          </section>
+        </RevealOnScroll>
 
-      <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
-    </main>
+        {/* 5. Country profiles */}
+        <RevealOnScroll>
+          <section
+            id="countries-section"
+            className="landing-section scroll-anchor"
+            aria-labelledby="countries-heading"
+          >
+            <div className="section-header">
+              <h2 id="countries-heading" className="section-title">
+                Country Profiles
+              </h2>
+              <span className="section-meta">
+                Top {countryProfiles.length} countries by catalogued objects
+              </span>
+            </div>
+
+            <div className="card-grid">
+              {countryProfiles.map((profile) => (
+                <CountryCard key={profile.country} profile={profile} />
+              ))}
+            </div>
+          </section>
+        </RevealOnScroll>
+
+        <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+      </main>
+    </>
   );
 }

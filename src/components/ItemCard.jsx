@@ -1,5 +1,20 @@
 import { shortCategoryLabel, getCardDescription } from '../utils/formatItem.js';
 
+function handleCardTilt(event) {
+  if (!window.matchMedia('(pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+  const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+  el.style.transform = `perspective(900px) rotateX(${(-ny * 4.5).toFixed(2)}deg) rotateY(${(nx * 4.5).toFixed(2)}deg) translateY(-3px)`;
+}
+
+function resetCardTilt(event) {
+  event.currentTarget.style.transform = '';
+}
+
 export default function ItemCard({ item, onSelect }) {
   const label = `${shortCategoryLabel(item.type).toUpperCase()} · ${item.country.toUpperCase()}`;
   const description = getCardDescription(item);
@@ -7,8 +22,10 @@ export default function ItemCard({ item, onSelect }) {
   return (
     <button
       type="button"
-      className="object-card"
+      className="object-card tilt-card"
       onClick={() => onSelect?.(item)}
+      onPointerMove={handleCardTilt}
+      onPointerLeave={resetCardTilt}
       aria-label={`View quick facts for ${item.name}`}
     >
       <div className="card-image-wrap">
