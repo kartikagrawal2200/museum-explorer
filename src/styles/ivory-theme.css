@@ -1649,3 +1649,77 @@ select:focus-visible {
     border-color: rgba(36, 64, 142, 0.35) !important;
   }
 }
+
+/* =========================================================
+   MOBILE FILTER BOX & HEADER OVERFLOW FIX (< 900px ONLY)
+   Desktop layout unchanged.
+   ========================================================= */
+@media (max-width: 899px) {
+  .filter-bar,
+  .museums-filter-card,
+  .filter-selects,
+  .museums-filter-controls {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .filter-bar,
+  .museums-filter-card {
+    overflow: hidden;
+  }
+
+  .filter-selects,
+  .museums-filter-controls {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+
+  .filter-search-wrap,
+  .filter-input,
+  .filter-select,
+  .museums-search-input,
+  .museums-country-select,
+  .filter-clear-btn,
+  .museums-clear-btn {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Stack "Historical Objects" and "Showing..." vertically */
+  .section-header,
+  .ed-group-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+
+  /* Extra safety against horizontal overflow on Country, Museum & Object pages */
+  .profile-header,
+  .detail-section,
+  .card-grid,
+  .museums-grid,
+  .ed-exhibition-row,
+  .ed-source-card,
+  .item-shell,
+  .item-right-pane,
+  .item-details-panel,
+  .detail-facts-grid,
+  .credits-list,
+  .original-record-list,
+  .related-links-list {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere;
+  }
+
+  .detail-facts-grid,
+  .credits-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
