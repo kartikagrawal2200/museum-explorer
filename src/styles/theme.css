@@ -145,6 +145,20 @@ img {
 }
 
 @media (max-width: 640px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+  }
+
   .card-grid {
     grid-template-columns: 1fr;
     gap: 16px;
