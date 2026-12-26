@@ -1,7 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { fetchMetItems } from './fetch-met.mjs';
 import { fetchCmaItems } from './fetch-cma.mjs';
-import { fetchAicItems } from './fetch-aic.mjs';
 import { fetchEuropeanaItems } from './fetch-europeana.mjs';
 
 /**
