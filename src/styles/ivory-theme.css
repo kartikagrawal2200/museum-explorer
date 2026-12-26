@@ -1723,3 +1723,70 @@ select:focus-visible {
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* =========================================================
+   ROOT-CAUSE FIX: Mobile /museums & Editorial Grid Overflow (< 900px)
+   Replaces `1fr` (minmax(auto, 1fr)) with `minmax(0, 1fr)` so the
+   horizontal country chip row scrolls ONLY inside itself and never
+   expands the page width. Desktop (>= 900px) untouched.
+   ========================================================= */
+@media (max-width: 899px) {
+  .ed-inner,
+  .ed-banner-inner,
+  .ed-alt-row,
+  .ed-stats-inner,
+  .ed-terms-layout,
+  .ed-museums-layout,
+  .ed-country-sidebar,
+  .ed-museums-main,
+  .ed-country-group,
+  .ed-exhibition-list,
+  .ed-exhibition-row,
+  .ed-ex-img-wrap,
+  .ed-ex-body,
+  .museums-filter-card,
+  .museums-filter-controls {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .ed-banner-inner,
+  .ed-alt-row,
+  .ed-terms-layout,
+  .ed-museums-layout,
+  .ed-exhibition-row,
+  .ed-sources-list {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Only the chip row itself scrolls horizontally */
+  .ed-country-sidebar {
+    overflow: hidden !important;
+  }
+
+  .ed-country-sidebar .ed-toc-list {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ensure museum names & descriptions wrap cleanly inside cards */
+  .ed-ex-title,
+  .ed-ex-count,
+  .ed-group-title,
+  .ed-ex-body * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ed-ex-img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+  }
+}
