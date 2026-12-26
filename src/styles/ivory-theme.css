@@ -1143,3 +1143,509 @@ select:focus-visible {
     grid-column: span 1;
   }
 }
+
+/* =========================================================
+   MOBILE-ONLY FIXES (screens under 900px)
+   Desktop design untouched.
+   ========================================================= */
+@media (max-width: 899px) {
+  html,
+  body,
+  .page-container,
+  .ed-page,
+  .hero-section,
+  .gallery-walk-section {
+    overflow-x: clip !important;
+    max-width: 100% !important;
+  }
+
+  /* Guarantee NO blank sections even if an animation never runs */
+  .reveal-block {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* Turn off waves, parallax, 3D tilts, blur & cursor effects on phones */
+  .hero-waves,
+  .hero-cursor-spotlight,
+  .hero-spotlight-cone,
+  .chapter-nav,
+  .cinematic-intro {
+    display: none !important;
+  }
+
+  .hero-float-card,
+  .tilt-card,
+  .hero-float-slot,
+  .hero-float-enter .hero-float-slot {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  .hero-section {
+    min-height: auto !important;
+    padding: 40px 16px 48px !important;
+  }
+
+  /* Keep floating objects simple & non-overlapping on mobile */
+  .hero-floating-layer {
+    display: none !important;
+  }
+
+  /* Fit navbar, search, language menu & popup cleanly within 390px */
+  .site-header-inner {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    gap: 10px 12px;
+  }
+
+  .site-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 10px 14px !important;
+    font-size: 0.86rem;
+  }
+
+  .lang-menu {
+    position: fixed !important;
+    top: 76px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-height: calc(100svh - 96px) !important;
+  }
+
+  .modal-square {
+    width: min(500px, calc(100vw - 24px)) !important;
+    max-height: 90svh !important;
+  }
+
+  .filter-bar,
+  .museums-filter-card {
+    padding: 14px;
+  }
+
+  .filter-selects,
+  .museums-filter-controls {
+    grid-template-columns: 1fr !important;
+  }
+
+  .filter-clear-btn,
+  .museums-clear-btn {
+    grid-column: span 1 !important;
+    width: 100%;
+  }
+
+  .site-footer {
+    padding: 32px 16px;
+  }
+}
+
+/* Light loading placeholder for lazy-loaded pages */
+.page-loader {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.page-loader-pulse {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  animation: loaderSpin 0.8s linear infinite;
+}
+
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader-pulse {
+    animation: none;
+  }
+}
+
+/* Desktop nav alignment for grouped actions (logo left, links + actions right) */
+.site-header-inner {
+  display: flex;
+  align-items: center;
+}
+
+.nav-mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  order: 3;
+}
+
+.site-nav {
+  margin-left: auto;
+  order: 2;
+}
+
+/* Mobile floating hero strip hidden on desktop */
+.hero-mobile-floats {
+  display: none;
+}
+
+/* =========================================================
+   MOBILE-ONLY POLISH (< 900px) — Desktop untouched
+   ========================================================= */
+@media (max-width: 899px) {
+  /* Two-row header: Row 1 Logo + Language + Search; Row 2 Links */
+  .site-header-inner {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px 14px;
+    gap: 10px 8px;
+  }
+
+  .nav-mobile-actions {
+    order: 2;
+    gap: 8px;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px !important;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .site-nav a,
+  .site-nav .nav-btn {
+    justify-content: center;
+    font-size: 0.88rem;
+    padding: 6px 2px;
+    white-space: nowrap;
+  }
+
+  /* Hero: 6 small floating object thumbnails (3 above, 3 below) */
+  .hero-content {
+    padding: 8px 6px !important;
+    gap: 12px !important;
+    width: 100%;
+    max-width: 100% !important;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.05rem, 8.2vw, 2.75rem) !important;
+    line-height: 1.08 !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.94rem !important;
+    line-height: 1.5 !important;
+  }
+
+  .hero-cta {
+    padding: 11px 20px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .hero-mobile-floats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+    margin: 4px auto;
+  }
+
+  .hero-mobile-float {
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    padding: 5px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    animation: mobileGentleFloat 5.6s ease-in-out infinite;
+  }
+
+  .hero-mobile-float img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    background: var(--pedestal);
+  }
+
+  .hero-mob-delay-0 { animation-delay: 0s; }
+  .hero-mob-delay-1 { animation-delay: -1.4s; }
+  .hero-mob-delay-2 { animation-delay: -2.8s; }
+  .hero-mob-delay-3 { animation-delay: -0.8s; }
+  .hero-mob-delay-4 { animation-delay: -2.1s; }
+  .hero-mob-delay-5 { animation-delay: -3.5s; }
+
+  @keyframes mobileGentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* Museums page: horizontal swipeable country chips, hide duplicate dropdown */
+  .ed-museums-layout {
+    padding-top: 24px !important;
+    gap: 18px !important;
+  }
+
+  .ed-country-sidebar {
+    position: static !important;
+    max-height: none !important;
+    padding: 0 0 12px !important;
+    border-bottom: 1px solid var(--line) !important;
+    overflow: visible !important;
+  }
+
+  .ed-country-sidebar .ed-toc-heading {
+    display: none;
+  }
+
+  .ed-country-sidebar .ed-toc-list {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px !important;
+    padding: 2px 0 6px !important;
+    scrollbar-width: none;
+  }
+
+  .ed-country-sidebar .ed-toc-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ed-country-sidebar .ed-toc-link {
+    width: auto !important;
+    white-space: nowrap !important;
+    flex-shrink: 0;
+    padding: 8px 14px !important;
+    border-radius: 999px !important;
+    border: 1px solid var(--line) !important;
+    border-left: 1px solid var(--line) !important;
+    background: var(--surface) !important;
+    color: var(--text-body) !important;
+    font-size: 0.88rem !important;
+    gap: 6px !important;
+    transform: none !important;
+  }
+
+  .ed-country-sidebar .ed-toc-link.is-active {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: #ffffff !important;
+  }
+
+  .ed-country-sidebar .ed-toc-link.is-active .ed-toc-num {
+    color: #ffffff !important;
+  }
+
+  /* Avoid stuck hover highlight on touch devices */
+  .ed-country-sidebar .ed-toc-link:hover:not(.is-active) {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+    color: var(--text-body) !important;
+  }
+
+  /* Remove duplicate country dropdown on mobile */
+  .museums-filter-controls .museums-country-select {
+    display: none !important;
+  }
+
+  /* Comfortable scroll margin for Countries & Objects anchors */
+  #countries-section,
+  #objects-section {
+    scroll-margin-top: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mobile-float {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   FIX 1: Unclipped descenders (y, j, g) & Hindi/Tamil marks
+   ========================================================= */
+.hero-headline,
+.story-display-heading,
+.gw-title,
+.gw-mobile-title,
+.story-feature-title,
+.ed-display-title,
+.ed-row-heading,
+.ed-group-title,
+.ed-ex-title,
+.item-page-title,
+.profile-title {
+  line-height: 1.18 !important;
+}
+
+.hero-word-wrap {
+  padding-top: 0.1em !important;
+  padding-bottom: 0.24em !important;
+  margin-top: -0.1em !important;
+  margin-bottom: -0.24em !important;
+  overflow: hidden;
+}
+
+/* Plain text arrows (never blue emoji squares) */
+.plain-arrow {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-variant-emoji: text;
+}
+
+.modal-source-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.modal-source-btn:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   FIX 2: Mobile Quick-View Popup ONLY (< 900px)
+   Desktop popup & full Object page remain untouched.
+   ========================================================= */
+@media (max-width: 899px) {
+  .modal-backdrop {
+    padding: 12px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+
+  .modal-square {
+    width: calc(100vw - 24px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: 85dvh !important;
+    aspect-ratio: auto !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+  }
+
+  .modal-close {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    z-index: 12 !important;
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .modal-image-wrap {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: 35dvh !important;
+    padding: 12px !important;
+    overflow: hidden !important;
+  }
+
+  .modal-image {
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(35dvh - 24px) !important;
+    object-fit: contain !important;
+  }
+
+  .modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 16px !important;
+    border-left: 0 !important;
+    border-top: 1px solid var(--line) !important;
+    gap: 12px !important;
+  }
+
+  .modal-body .card-meta,
+  .modal-body .card-label,
+  .modal-body .card-period,
+  .modal-title,
+  .modal-facts,
+  .modal-facts > div,
+  .modal-facts dd {
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+  }
+
+  .modal-facts {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .modal-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 6px !important;
+  }
+
+  .modal-open-link {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 11px 16px !important;
+  }
+
+  .modal-source-btn,
+  .modal-cancel-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--line) !important;
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    font-size: 0.88rem !important;
+  }
+
+  .modal-source-btn {
+    color: var(--accent) !important;
+    border-color: rgba(36, 64, 142, 0.35) !important;
+  }
+}

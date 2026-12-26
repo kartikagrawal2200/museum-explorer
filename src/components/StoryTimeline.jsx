@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { RevealOnScroll } from './RevealOnScroll.jsx';
-import { getPeriodBucket, shortCategoryLabel } from '../utils/formatItem.js';
+import { getCardImageUrl, getPeriodBucket, handleImageFallback, shortCategoryLabel } from '../utils/formatItem.js';
 
 const ERAS = [
   { key: 'BCE (Ancient)', label: 'Ancient Era · BCE' },
@@ -69,10 +69,14 @@ export default function StoryTimeline({ items, onSelectItem }) {
                   >
                     <div className="story-timeline-img-wrap">
                       <img
-                        src={sample.image}
+                        src={getCardImageUrl(sample)}
                         alt={sample.name}
                         className="story-timeline-img"
+                        width="150"
+                        height="140"
                         loading="lazy"
+                        decoding="async"
+                        onError={(e) => handleImageFallback(e, sample.image)}
                       />
                     </div>
                     <div className="story-timeline-body">

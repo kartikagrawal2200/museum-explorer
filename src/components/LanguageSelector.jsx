@@ -171,8 +171,9 @@ export default function LanguageSelector() {
   const wrapRef = useRef(null);
   const searchRef = useRef(null);
 
-  // Load official free GTranslate dropdown widget (hidden; our UI drives it)
-  useEffect(() => {
+  // Load official free GTranslate script ONLY when the menu is opened
+  // or when the user already has a saved non-English language.
+  const ensureGTranslateLoaded = () => {
     window.gtranslateSettings = {
       default_language: 'en',
       languages: ALL_LANGUAGES.map((l) => l.code),
@@ -187,7 +188,13 @@ export default function LanguageSelector() {
       script.defer = true;
       document.body.appendChild(script);
     }
-  }, []);
+  };
+
+  useEffect(() => {
+    if (open || activeLang !== 'en') {
+      ensureGTranslateLoaded();
+    }
+  }, [open, activeLang]);
 
   useEffect(() => {
     if (open) {

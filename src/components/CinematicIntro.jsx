@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 
 const INTRO_KEY = 'museum-explorer-intro-shown';
 
@@ -11,6 +10,7 @@ const INTRO_KEY = 'museum-explorer-intro-shown';
 export default function CinematicIntro() {
   const [visible, setVisible] = useState(() => {
     try {
+      if (window.innerWidth < 900) return false;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
       return !sessionStorage.getItem(INTRO_KEY);
     } catch {
@@ -32,37 +32,46 @@ export default function CinematicIntro() {
       // Ignore storage restrictions
     }
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        onComplete: () => setVisible(false),
-      });
+    let ctx;
+    let cancelled = false;
 
-      tl.fromTo(
-        lineRef.current,
-        { scaleX: 0, opacity: 0.4 },
-        { scaleX: 1, opacity: 1, duration: 0.55, ease: 'power3.inOut' }
-      )
-        .fromTo(
-          titleRef.current,
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.42, ease: 'power2.out' },
-          '-=0.18'
-        )
-        .fromTo(
-          subRef.current,
-          { opacity: 0 },
-          { opacity: 0.72, duration: 0.25, ease: 'power1.out' },
-          '-=0.22'
-        )
-        .to(overlayRef.current, {
-          yPercent: -100,
-          duration: 0.58,
-          ease: 'power3.inOut',
-          delay: 0.16,
+    import('gsap').then(({ default: gsap }) => {
+      if (cancelled || !overlayRef.current) return;
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          onComplete: () => setVisible(false),
         });
-    }, overlayRef);
 
-    return () => ctx.revert();
+        tl.fromTo(
+          lineRef.current,
+          { scaleX: 0, opacity: 0.4 },
+          { scaleX: 1, opacity: 1, duration: 0.55, ease: 'power3.inOut' }
+        )
+          .fromTo(
+            titleRef.current,
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, ease: 'power2.out' },
+            '-=0.18'
+          )
+          .fromTo(
+            subRef.current,
+            { opacity: 0 },
+            { opacity: 0.72, duration: 0.25, ease: 'power1.out' },
+            '-=0.22'
+          )
+          .to(overlayRef.current, {
+            yPercent: -100,
+            duration: 0.58,
+            ease: 'power3.inOut',
+            delay: 0.16,
+          });
+      }, overlayRef);
+    });
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, [visible]);
 
   if (!visible) return null;

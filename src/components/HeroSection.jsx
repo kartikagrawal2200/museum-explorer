@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { shortCategoryLabel } from '../utils/formatItem.js';
+import { getCardImageUrl, handleImageFallback, shortCategoryLabel } from '../utils/formatItem.js';
 
 const FLOAT_SLOTS = [
   { className: 'float-slot-1', depth: 1.15, blur: false, duration: '7.6s', delay: '0s', baseRot: -6 },
@@ -46,41 +45,50 @@ export default function HeroSection({ items, onSelectItem, onExploreClick }) {
   const floatingItems = useMemo(() => pickHeroObjects(items), [items]);
 
   useEffect(() => {
+    const isDesktop = window.innerWidth >= 900;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setPointerEnabled(finePointer && !reduceMotion);
+    setPointerEnabled(isDesktop && finePointer && !reduceMotion);
 
-    if (reduceMotion || !heroRef.current) return undefined;
+    if (!isDesktop || reduceMotion || !heroRef.current) return undefined;
 
-    const ctx = gsap.context(() => {
-      gsap.from('.hero-word', {
-        y: 38,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.075,
-        delay: 0.12,
-        ease: 'power3.out',
-      });
-      gsap.from(['.hero-eyebrow', '.hero-subtitle', '.hero-cta'], {
-        y: 18,
-        opacity: 0,
-        duration: 0.72,
-        stagger: 0.11,
-        delay: 0.4,
-        ease: 'power2.out',
-      });
-      // Animate ONLY the outer wrapper's opacity — NEVER touch .hero-float-slot's transform!
-      gsap.from('.hero-float-enter', {
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.07,
-        delay: 0.2,
-        ease: 'power2.out',
-        clearProps: 'opacity',
-      });
-    }, heroRef);
+    let ctx;
+    let cancelled = false;
 
-    return () => ctx.revert();
+    import('gsap').then(({ default: gsap }) => {
+      if (cancelled || !heroRef.current) return;
+      ctx = gsap.context(() => {
+        gsap.from('.hero-word', {
+          y: 38,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.075,
+          delay: 0.12,
+          ease: 'power3.out',
+        });
+        gsap.from(['.hero-eyebrow', '.hero-subtitle', '.hero-cta'], {
+          y: 18,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.11,
+          delay: 0.4,
+          ease: 'power2.out',
+        });
+        gsap.from('.hero-float-enter', {
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.07,
+          delay: 0.2,
+          ease: 'power2.out',
+          clearProps: 'opacity',
+        });
+      }, heroRef);
+    });
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, []);
 
   const handlePointerMove = (event) => {
@@ -167,10 +175,14 @@ export default function HeroSection({ items, onSelectItem, onExploreClick }) {
                 >
                   <div className="hero-float-img-wrap">
                     <img
-                      src={item.image}
+                      src={getCardImageUrl(item)}
                       alt={item.name}
                       className="hero-float-img"
-                      loading="eager"
+                      width="164"
+                      height="132"
+                      loading={idx < 4 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      onError={(e) => handleImageFallback(e, item.image)}
                     />
                   </div>
                   <div className="hero-float-caption">
@@ -186,6 +198,29 @@ export default function HeroSection({ items, onSelectItem, onExploreClick }) {
       </div>
 
       <div className="hero-content">
+        {/* Mobile-only 3 small floating thumbnails ABOVE headline (pure CSS, zero GSAP) */}
+        <div className="hero-mobile-floats hero-mobile-floats-top" aria-label="Featured museum objects">
+          {floatingItems.slice(0, 3).map((item, idx) => (
+            <button
+              key={`mob-top-${item.id}`}
+              type="button"
+              className={`hero-mobile-float hero-mob-delay-${idx}`}
+              onClick={() => onSelectItem(item)}
+              aria-label={`Inspect ${item.name}`}
+            >
+              <img
+                src={getCardImageUrl(item)}
+                alt={item.name}
+                width="92"
+                height="92"
+                loading="eager"
+                decoding="async"
+                onError={(e) => handleImageFallback(e, item.image)}
+              />
+            </button>
+          ))}
+        </div>
+
         <p className="hero-eyebrow">OPEN-ACCESS WORLD HERITAGE</p>
         <h1 className="hero-headline">
           {HEADLINE_WORDS.map((word, idx) => (
@@ -201,6 +236,29 @@ export default function HeroSection({ items, onSelectItem, onExploreClick }) {
         <button type="button" className="hero-cta hero-cta-shine" onClick={onExploreClick}>
           Begin the gallery walk <span aria-hidden="true">↓</span>
         </button>
+
+        {/* Mobile-only 3 small floating thumbnails BELOW button (pure CSS, zero GSAP) */}
+        <div className="hero-mobile-floats hero-mobile-floats-bottom" aria-label="More featured objects">
+          {floatingItems.slice(3, 6).map((item, idx) => (
+            <button
+              key={`mob-bot-${item.id}`}
+              type="button"
+              className={`hero-mobile-float hero-mob-delay-${idx + 3}`}
+              onClick={() => onSelectItem(item)}
+              aria-label={`Inspect ${item.name}`}
+            >
+              <img
+                src={getCardImageUrl(item)}
+                alt={item.name}
+                width="92"
+                height="92"
+                loading="eager"
+                decoding="async"
+                onError={(e) => handleImageFallback(e, item.image)}
+              />
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="hero-waves" aria-hidden="true">

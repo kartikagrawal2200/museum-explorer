@@ -2,11 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 
 export function RevealOnScroll({ children, className = '' }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    return (
+      window.innerWidth < 900 ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  });
 
   useEffect(() => {
+    if (visible) return undefined;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) {
+    if (reduceMotion || window.innerWidth < 900) {
       setVisible(true);
       return undefined;
     }

@@ -1,4 +1,9 @@
-import { shortCategoryLabel, getCardDescription } from '../utils/formatItem.js';
+import {
+  getCardDescription,
+  getCardImageUrl,
+  handleImageFallback,
+  shortCategoryLabel,
+} from '../utils/formatItem.js';
 
 function handleCardTilt(event) {
   if (!window.matchMedia('(pointer: fine)').matches) return;
@@ -30,10 +35,14 @@ export default function ItemCard({ item, onSelect }) {
     >
       <div className="card-image-wrap">
         <img
-          src={item.image}
+          src={getCardImageUrl(item)}
           alt={item.name}
           className="card-image"
+          width="320"
+          height="200"
           loading="lazy"
+          decoding="async"
+          onError={(e) => handleImageFallback(e, item.image)}
         />
       </div>
       <div className="card-body">

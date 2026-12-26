@@ -13,7 +13,15 @@ import { RevealOnScroll } from '../components/RevealOnScroll.jsx';
 import { getAllItems, getCountryProfiles } from '../utils/loadItems.js';
 import { getPeriodBucket, shortCategoryLabel } from '../utils/formatItem.js';
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE_DESKTOP = 24;
+const PAGE_SIZE_MOBILE = 8;
+
+function getInitialPageSize() {
+  if (typeof window !== 'undefined' && window.innerWidth < 900) {
+    return PAGE_SIZE_MOBILE;
+  }
+  return PAGE_SIZE_DESKTOP;
+}
 
 const PERIOD_ORDER = [
   'BCE (Ancient)',
@@ -27,14 +35,17 @@ const PERIOD_ORDER = [
 
 export default function Home() {
   const allItems = useMemo(() => getAllItems(), []);
-  const countryProfiles = useMemo(() => getCountryProfiles(allItems, 8), [allItems]);
+  const countryProfiles = useMemo(
+    () => getCountryProfiles(allItems, allItems.length),
+    [allItems]
+  );
 
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('');
   const [museum, setMuseum] = useState('');
   const [category, setCategory] = useState('');
   const [period, setPeriod] = useState('');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(getInitialPageSize);
   const [selectedItem, setSelectedItem] = useState(null);
 
   const filterOptions = useMemo(() => {
@@ -80,7 +91,7 @@ export default function Home() {
 
   const resetPaginationAnd = (setter) => (value) => {
     setter(value);
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(getInitialPageSize());
   };
 
   const clearFilters = () => {
@@ -89,7 +100,7 @@ export default function Home() {
     setMuseum('');
     setCategory('');
     setPeriod('');
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(getInitialPageSize());
   };
 
   const scrollToObjects = () => {
@@ -101,7 +112,7 @@ export default function Home() {
 
   const handleCategoryTileClick = (selectedCat) => {
     setCategory(selectedCat);
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(getInitialPageSize());
     setTimeout(scrollToObjects, 40);
   };
 
@@ -200,9 +211,9 @@ export default function Home() {
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                  onClick={() => setVisibleCount((c) => c + getInitialPageSize())}
                 >
-                  Load {Math.min(remaining, PAGE_SIZE)} more objects
+                  Load {Math.min(remaining, getInitialPageSize())} more objects
                 </button>
                 <span className="load-status">
                   {visibleItems.length} of {filteredItems.length} loaded
@@ -224,7 +235,7 @@ export default function Home() {
                 Country Profiles
               </h2>
               <span className="section-meta">
-                Top {countryProfiles.length} countries by catalogued objects
+                All {countryProfiles.length} countries by catalogued objects
               </span>
             </div>
 

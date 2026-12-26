@@ -1,14 +1,25 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
-import Home from './pages/Home.jsx';
-import ItemPage from './pages/ItemPage.jsx';
-import CountryPage from './pages/CountryPage.jsx';
-import MuseumPage from './pages/MuseumPage.jsx';
-import MuseumsPage from './pages/MuseumsPage.jsx';
-import About from './pages/About.jsx';
-import Terms from './pages/Terms.jsx';
+
+const Home = lazy(() => import('./pages/Home.jsx'));
+const ItemPage = lazy(() => import('./pages/ItemPage.jsx'));
+const CountryPage = lazy(() => import('./pages/CountryPage.jsx'));
+const MuseumPage = lazy(() => import('./pages/MuseumPage.jsx'));
+const MuseumsPage = lazy(() => import('./pages/MuseumsPage.jsx'));
+const About = lazy(() => import('./pages/About.jsx'));
+const Terms = lazy(() => import('./pages/Terms.jsx'));
+
+function PageLoader() {
+  return (
+    <div className="page-loader" role="status" aria-live="polite">
+      <div className="page-loader-pulse" />
+      <span>Loading gallery…</span>
+    </div>
+  );
+}
 
 function AppLayout() {
   const location = useLocation();
@@ -20,15 +31,17 @@ function AppLayout() {
       <Navbar />
 
       <div key={location.pathname} className="page-fade">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/item/:id" element={<ItemPage />} />
-          <Route path="/country/:name" element={<CountryPage />} />
-          <Route path="/museums" element={<MuseumsPage />} />
-          <Route path="/museum/:name" element={<MuseumPage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/terms" element={<Terms />} />
-        </Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/item/:id" element={<ItemPage />} />
+            <Route path="/country/:name" element={<CountryPage />} />
+            <Route path="/museums" element={<MuseumsPage />} />
+            <Route path="/museum/:name" element={<MuseumPage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/terms" element={<Terms />} />
+          </Routes>
+        </Suspense>
       </div>
 
       {/* ItemPage renders Footer inside its right scroll column on desktop */}

@@ -3,7 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import JourneyTimeline from '../components/JourneyTimeline.jsx';
 import Footer from '../components/Footer.jsx';
 import { getAllItems } from '../utils/loadItems.js';
-import { getLicenceUrl, parseMetadata, shortCategoryLabel } from '../utils/formatItem.js';
+import {
+  getLargeImageUrl,
+  getLicenceUrl,
+  handleImageFallback,
+  parseMetadata,
+  shortCategoryLabel,
+} from '../utils/formatItem.js';
 
 const ZOOM_LEVELS = [1, 1.6, 2.4];
 
@@ -132,11 +138,13 @@ export default function ItemPage() {
 
         <div className={`zoom-viewport ${zoom > 1 ? 'is-zoomed' : ''}`}>
           <img
-            src={item.image}
+            src={getLargeImageUrl(item)}
             alt={item.name}
             className="zoom-image"
+            decoding="async"
             style={{ transform: `scale(${zoom})`, transformOrigin: 'center center' }}
             onClick={cycleZoom}
+            onError={(e) => handleImageFallback(e, item.image)}
           />
         </div>
       </section>

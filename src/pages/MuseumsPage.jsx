@@ -118,7 +118,13 @@ export default function MuseumsPage() {
                 <button
                   type="button"
                   className={`ed-toc-link ${country === c ? 'is-active' : ''}`}
-                  onClick={() => jumpToCountry(c)}
+                  onClick={() => {
+                    if (window.innerWidth < 900) {
+                      setCountry((prev) => (prev === c ? '' : c));
+                    } else {
+                      jumpToCountry(c);
+                    }
+                  }}
                 >
                   <span>{c}</span>
                   <span className="ed-toc-num">{count}</span>

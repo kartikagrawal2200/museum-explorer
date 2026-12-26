@@ -111,7 +111,6 @@ export function getPeriodBucket(period) {
     return 'BCE (Ancient)';
   }
 
-  // Extract first 3-4 digit year if present
   const yearMatch = p.match(/\b(\d{3,4})\b/);
   if (yearMatch) {
     const year = parseInt(yearMatch[1], 10);
@@ -121,7 +120,6 @@ export function getPeriodBucket(period) {
     return '19th century & later';
   }
 
-  // Extract century if written like "7th century"
   const centuryMatch = p.match(/\b(\d{1,2})(?:st|nd|rd|th)\s*century/);
   if (centuryMatch) {
     const c = parseInt(centuryMatch[1], 10);
@@ -146,4 +144,43 @@ export function getLicenceUrl(licence) {
   if (l.includes('by-sa')) return 'https://creativecommons.org/licenses/by-sa/4.0/';
   if (l.includes('cc by')) return 'https://creativecommons.org/licenses/by/4.0/';
   return '';
+}
+
+/**
+ * Returns the optimized 480px local WebP card copy if available,
+ * falling back to the smaller remote URL or original URL.
+ */
+export function getCardImageUrl(itemOrUrl) {
+  if (itemOrUrl && typeof itemOrUrl === 'object') {
+    if (itemOrUrl.localCardImage) return itemOrUrl.localCardImage;
+    const url = itemOrUrl.image || '';
+    if (url.includes('thumb.wikimedia.org') || url.includes('upload.wikimedia.org/wikipedia/commons/thumb/')) {
+      return url.replace('/960px-', '/480px-');
+    }
+    return url;
+  }
+  if (!itemOrUrl || typeof itemOrUrl !== 'string') return '';
+  if (itemOrUrl.includes('thumb.wikimedia.org') || itemOrUrl.includes('upload.wikimedia.org/wikipedia/commons/thumb/')) {
+    return itemOrUrl.replace('/960px-', '/480px-');
+  }
+  return itemOrUrl;
+}
+
+/**
+ * Returns the optimized 1200px local WebP large copy for object pages and zoom,
+ * falling back to the original remote URL.
+ */
+export function getLargeImageUrl(item) {
+  if (!item) return '';
+  return item.localLargeImage || item.image || '';
+}
+
+/**
+ * onError fallback helper: switches to original remote museum URL if a local copy fails.
+ */
+export function handleImageFallback(event, originalUrl) {
+  const img = event.currentTarget;
+  if (!originalUrl || img.dataset.fallbackApplied === '1') return;
+  img.dataset.fallbackApplied = '1';
+  img.src = originalUrl;
 }

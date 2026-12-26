@@ -1,7 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 
-import { getLicenceUrl, shortCategoryLabel } from '../utils/formatItem.js';
+import {
+  getCardImageUrl,
+  getLicenceUrl,
+  handleImageFallback,
+  shortCategoryLabel,
+} from '../utils/formatItem.js';
 
 export default function ItemModal({ item, onClose }) {
   const closeBtnRef = useRef(null);
@@ -62,9 +67,11 @@ export default function ItemModal({ item, onClose }) {
 
         <div className="modal-image-wrap">
           <img
-            src={item.image}
+            src={getCardImageUrl(item)}
             alt={item.name}
             className="modal-image"
+            decoding="async"
+            onError={(e) => handleImageFallback(e, item.image)}
           />
         </div>
 
@@ -124,16 +131,16 @@ export default function ItemModal({ item, onClose }) {
               className="modal-open-link"
               onClick={onClose}
             >
-              Open full page <span aria-hidden="true">↗</span>
+              Open full page <span className="plain-arrow" aria-hidden="true">{'\u2197\uFE0E'}</span>
             </Link>
             {item.sourceUrl && (
               <a
                 href={item.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-accent-link"
+                className="modal-source-btn"
               >
-                Source ↗
+                Source <span className="plain-arrow" aria-hidden="true">{'\u2197\uFE0E'}</span>
               </a>
             )}
             <button type="button" className="modal-cancel-btn" onClick={onClose}>

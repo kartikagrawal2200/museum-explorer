@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { getCardDescription, shortCategoryLabel } from '../utils/formatItem.js';
-
-gsap.registerPlugin(ScrollTrigger);
+import {
+  getCardDescription,
+  getCardImageUrl,
+  getLargeImageUrl,
+  handleImageFallback,
+  shortCategoryLabel,
+} from '../utils/formatItem.js';
 
 const ORDER = [
   'Sculpture',
@@ -40,52 +42,64 @@ export default function GalleryWalk({ items, onSelectItem }) {
   }, [items]);
 
   useEffect(() => {
-    if (slides.length <= 1 || !sectionRef.current) return undefined;
-
-    const mm = gsap.matchMedia();
+    if (slides.length <= 1 || !sectionRef.current || window.innerWidth < 901) return undefined;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return undefined;
 
-    mm.add('(min-width: 901px)', () => {
-      const slideNodes = gsap.utils.toArray('.gw-image-slide', sectionRef.current);
-      const totalSteps = slides.length - 1;
+    let mm;
+    let cancelled = false;
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: () => `+=${totalSteps * window.innerHeight * 0.85}`,
-          pin: true,
-          scrub: 0.75,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            const idx = Math.round(self.progress * totalSteps);
-            setActiveIndex(Math.min(totalSteps, Math.max(0, idx)));
-          },
-        },
-      });
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+      ([{ default: gsap }, { ScrollTrigger }]) => {
+        if (cancelled || !sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+        mm = gsap.matchMedia();
 
-      slideNodes.forEach((node, i) => {
-        if (i === 0) return;
-        const img = node.querySelector('img');
-        tl.fromTo(
-          node,
-          { clipPath: 'inset(100% 0% 0% 0%)', opacity: 1 },
-          { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 1, ease: 'power2.inOut' },
-          i - 1
-        );
-        if (img) {
-          tl.fromTo(
-            img,
-            { scale: 1.09 },
-            { scale: 1, duration: 1, ease: 'power2.out' },
-            i - 1
-          );
-        }
-      });
-    });
+        mm.add('(min-width: 901px)', () => {
+          const slideNodes = gsap.utils.toArray('.gw-image-slide', sectionRef.current);
+          const totalSteps = slides.length - 1;
 
-    return () => mm.revert();
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top top',
+              end: () => `+=${totalSteps * window.innerHeight * 0.85}`,
+              pin: true,
+              scrub: 0.75,
+              anticipatePin: 1,
+              onUpdate: (self) => {
+                const idx = Math.round(self.progress * totalSteps);
+                setActiveIndex(Math.min(totalSteps, Math.max(0, idx)));
+              },
+            },
+          });
+
+          slideNodes.forEach((node, i) => {
+            if (i === 0) return;
+            const img = node.querySelector('img');
+            tl.fromTo(
+              node,
+              { clipPath: 'inset(100% 0% 0% 0%)', opacity: 1 },
+              { clipPath: 'inset(0% 0% 0% 0%)', opacity: 1, duration: 1, ease: 'power2.inOut' },
+              i - 1
+            );
+            if (img) {
+              tl.fromTo(
+                img,
+                { scale: 1.09 },
+                { scale: 1, duration: 1, ease: 'power2.out' },
+                i - 1
+              );
+            }
+          });
+        });
+      }
+    );
+
+    return () => {
+      cancelled = true;
+      mm?.revert();
+    };
   }, [slides.length]);
 
   if (slides.length === 0) return null;
@@ -114,10 +128,12 @@ export default function GalleryWalk({ items, onSelectItem }) {
               }}
             >
               <img
-                src={item.image}
+                src={getLargeImageUrl(item)}
                 alt={`${item.name} (${category})`}
                 className="gw-image"
                 loading="lazy"
+                decoding="async"
+                onError={(e) => handleImageFallback(e, item.image)}
               />
             </div>
           ))}
@@ -170,7 +186,14 @@ export default function GalleryWalk({ items, onSelectItem }) {
         {slides.map(({ category, item }, idx) => (
           <article key={item.id} className="gw-mobile-card">
             <div className="gw-mobile-img-wrap">
-              <img src={item.image} alt={item.name} className="gw-image" loading="lazy" />
+              <img
+                src={getCardImageUrl(item)}
+                alt={item.name}
+                className="gw-image"
+                loading="lazy"
+                decoding="async"
+                onError={(e) => handleImageFallback(e, item.image)}
+              />
             </div>
             <span className="story-eyebrow">
               {String(idx + 1).padStart(2, '0')} · {category.toUpperCase()}

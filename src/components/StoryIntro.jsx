@@ -1,8 +1,4 @@
 import { useEffect, useMemo, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function StoryIntro({ items }) {
   const sectionRef = useRef(null);
@@ -27,32 +23,44 @@ export default function StoryIntro({ items }) {
   }, [items]);
 
   useEffect(() => {
-    if (!sectionRef.current) return undefined;
+    if (!sectionRef.current || window.innerWidth < 900) return undefined;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion) return undefined;
 
-    const ctx = gsap.context(() => {
-      const counters = gsap.utils.toArray('.story-stat-num', sectionRef.current);
-      counters.forEach((el) => {
-        const target = parseInt(el.dataset.target || '0', 10);
-        const obj = { val: 0 };
-        gsap.to(obj, {
-          val: target,
-          duration: 1.35,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
-            once: true,
-          },
-          onUpdate: () => {
-            el.textContent = String(Math.round(obj.val));
-          },
-        });
-      });
-    }, sectionRef);
+    let ctx;
+    let cancelled = false;
 
-    return () => ctx.revert();
+    Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
+      ([{ default: gsap }, { ScrollTrigger }]) => {
+        if (cancelled || !sectionRef.current) return;
+        gsap.registerPlugin(ScrollTrigger);
+        ctx = gsap.context(() => {
+          const counters = gsap.utils.toArray('.story-stat-num', sectionRef.current);
+          counters.forEach((el) => {
+            const target = parseInt(el.dataset.target || '0', 10);
+            const obj = { val: 0 };
+            gsap.to(obj, {
+              val: target,
+              duration: 1.35,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true,
+              },
+              onUpdate: () => {
+                el.textContent = String(Math.round(obj.val));
+              },
+            });
+          });
+        }, sectionRef);
+      }
+    );
+
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
   }, [stats]);
 
   return (

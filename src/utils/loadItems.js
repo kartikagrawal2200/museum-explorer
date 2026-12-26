@@ -35,6 +35,8 @@ export function getAllItems() {
       country: cleanValue(raw.country),
       period: cleanValue(raw.period),
       image: typeof raw.image === 'string' ? raw.image.trim() : '',
+      localCardImage: typeof raw.localCardImage === 'string' ? raw.localCardImage.trim() : '',
+      localLargeImage: typeof raw.localLargeImage === 'string' ? raw.localLargeImage.trim() : '',
       imageCredit: cleanValue(raw.imageCredit),
       licence: cleanValue(raw.licence),
       licenceUrl: typeof raw.licenceUrl === 'string' ? raw.licenceUrl.trim() : '',

@@ -142,9 +142,10 @@ export default function About() {
             <h2 className="ed-row-heading">Open-access images with clear attribution</h2>
             <p className="ed-body">
               All images shown on this site are released under open, free-to-reuse licences
-              (such as CC0 Public Domain, Public Domain Mark, CC BY, or CC BY-SA). Every object
-              page credits its museum or photographer, links to the licence, and links directly
-              to the official source record.
+              (such as CC0 Public Domain, Public Domain Mark, CC BY, or CC BY-SA). For faster
+              loading, copies are resized into lightweight WebP files without cropping or
+              altering the objects. Every object page credits its museum or photographer,
+              links to the licence, and links directly to the official source record.
             </p>
             <p className="ed-body ed-creator">
               Made by <strong>Kartik Agrawal</strong>.

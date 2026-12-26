@@ -404,6 +404,10 @@
 .hero-word-wrap {
   display: inline-block;
   margin-right: 0.26em;
+  padding-top: 0.08em;
+  padding-bottom: 0.22em;
+  margin-top: -0.08em;
+  margin-bottom: -0.22em;
   overflow: hidden;
   vertical-align: bottom;
 }
