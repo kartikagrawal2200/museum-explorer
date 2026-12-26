@@ -680,3 +680,59 @@
     grid-column: span 1;
   }
 }
+
+/* Centered About & Terms of Service pages */
+.centered-page-wrap {
+  width: 100%;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.centered-article {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.centered-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.centered-card .profile-intro,
+.centered-card .detail-description {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 62ch;
+}
+
+.centered-card .detail-description + .detail-description {
+  margin-top: 12px;
+}
+
+.centered-card .about-sources-grid {
+  margin-top: 18px;
+  width: 100%;
+}
+
+.terms-updated {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.made-by-note {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  color: var(--text-body);
+}

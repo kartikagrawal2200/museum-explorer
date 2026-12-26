@@ -15,7 +15,8 @@ export default function Footer() {
         <div className="footer-links">
           <h3 className="footer-heading">Explore &amp; Sources</h3>
           <div className="footer-link-row">
-            <Link to="/about">About &amp; Licences</Link>
+            <Link to="/about">About</Link>
+            <Link to="/terms">Terms of Service</Link>
             <a
               href="https://metmuseum.github.io/"
               target="_blank"
@@ -29,13 +30,6 @@ export default function Footer() {
               rel="noopener noreferrer"
             >
               Cleveland Museum of Art ↗
-            </a>
-            <a
-              href="https://pro.europeana.eu/page/apis"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Europeana APIs ↗
             </a>
           </div>
         </div>
