@@ -1,0 +1,25 @@
+{
+  "name": "museum-explorer",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "fetch:all": "node scripts/fetch-items.mjs",
+    "fetch:met": "node scripts/fetch-met.mjs",
+    "fetch:cma": "node scripts/fetch-cma.mjs",
+    "fetch:aic": "node scripts/fetch-aic.mjs",
+    "fetch:europeana": "node scripts/fetch-europeana.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

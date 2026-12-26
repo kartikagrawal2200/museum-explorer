@@ -1,0 +1,122 @@
+import { useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import ItemGrid from '../components/ItemGrid.jsx';
+import ItemModal from '../components/ItemModal.jsx';
+import { getAllItems } from '../utils/loadItems.js';
+import { shortCategoryLabel } from '../utils/formatItem.js';
+
+export default function MuseumPage() {
+  const { name } = useParams();
+  const museumName = name ? decodeURIComponent(name) : '';
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  const items = useMemo(
+    () => getAllItems().filter((item) => item.museum === museumName),
+    [museumName]
+  );
+
+  const summary = useMemo(() => {
+    const countries = new Map();
+    const categories = new Map();
+    const licences = new Set();
+    let museumCountry = 'Not recorded';
+
+    for (const item of items) {
+      if (item.museumCountry && item.museumCountry !== 'Not recorded') {
+        museumCountry = item.museumCountry;
+      }
+      if (item.licence && item.licence !== 'Not recorded') {
+        licences.add(item.licence);
+      }
+      countries.set(item.country, (countries.get(item.country) || 0) + 1);
+      const cat = shortCategoryLabel(item.type);
+      categories.set(cat, (categories.get(cat) || 0) + 1);
+    }
+
+    return {
+      museumCountry,
+      licences: [...licences],
+      countries: [...countries.entries()].sort((a, b) => b[1] - a[1]),
+      categories: [...categories.entries()].sort((a, b) => b[1] - a[1]),
+    };
+  }, [items]);
+
+  if (items.length === 0) {
+    return (
+      <main className="page-container">
+        <div className="step-placeholder">
+          <h1>Museum not found</h1>
+          <p>No catalogued objects are currently recorded for “{museumName}”.</p>
+          <Link to="/" className="card-link">
+            ← Back to Home
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="page-container">
+      <div className="breadcrumb-row">
+        <Link to="/" className="back-link">
+          ← Back to all objects
+        </Link>
+      </div>
+
+      <section className="profile-header">
+        <span className="card-label">
+          MUSEUM PROFILE · {summary.museumCountry.toUpperCase()}
+        </span>
+        <h1 className="profile-title">{museumName}</h1>
+        <p className="profile-intro">
+          <strong>{items.length}</strong> catalogued open-access{' '}
+          {items.length === 1 ? 'object' : 'objects'} from{' '}
+          <strong>{summary.countries.length}</strong>{' '}
+          {summary.countries.length === 1 ? 'country' : 'countries'} are currently included from{' '}
+          {museumName}
+          {summary.licences.length > 0 ? ` under ${summary.licences.join(', ')}` : ''}.
+        </p>
+
+        <div className="profile-meta-groups">
+          <div>
+            <h2 className="profile-meta-heading">Categories</h2>
+            <div className="chip-row">
+              {summary.categories.map(([cat, count]) => (
+                <span key={cat} className="info-chip">
+                  {cat} <span>{count}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="profile-meta-heading">Countries represented</h2>
+            <div className="chip-row">
+              {summary.countries.map(([country, count]) => (
+                <Link
+                  key={country}
+                  to={`/country/${encodeURIComponent(country)}`}
+                  className="info-chip info-chip-link"
+                >
+                  {country} <span>{count}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="section-header">
+          <h2 className="section-title">Objects at {museumName}</h2>
+          <span className="section-meta">
+            {items.length} {items.length === 1 ? 'object' : 'objects'}
+          </span>
+        </div>
+        <ItemGrid items={items} onSelect={setSelectedItem} />
+      </section>
+
+      <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+    </main>
+  );
+}

@@ -1,0 +1,171 @@
+import { useMemo, useState } from 'react';
+import ItemGrid, { CountryCard } from '../components/ItemGrid.jsx';
+import ItemModal from '../components/ItemModal.jsx';
+import SearchFilter from '../components/SearchFilter.jsx';
+import { getAllItems, getCountryProfiles } from '../utils/loadItems.js';
+import { getPeriodBucket, shortCategoryLabel } from '../utils/formatItem.js';
+
+const PAGE_SIZE = 24;
+
+const PERIOD_ORDER = [
+  'BCE (Ancient)',
+  '1st – 10th century CE',
+  '11th – 15th century CE',
+  '16th – 18th century CE',
+  '19th century & later',
+  'Other / Unspecified',
+  'Not recorded',
+];
+
+export default function Home() {
+  const allItems = useMemo(() => getAllItems(), []);
+  const countryProfiles = useMemo(() => getCountryProfiles(allItems, 8), [allItems]);
+
+  const [search, setSearch] = useState('');
+  const [country, setCountry] = useState('');
+  const [museum, setMuseum] = useState('');
+  const [category, setCategory] = useState('');
+  const [period, setPeriod] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [selectedItem, setSelectedItem] = useState(null);
+
+  const filterOptions = useMemo(() => {
+    const countries = new Set();
+    const museums = new Set();
+    const categories = new Set();
+    const periods = new Set();
+
+    for (const item of allItems) {
+      if (item.country) countries.add(item.country);
+      if (item.museum) museums.add(item.museum);
+      categories.add(shortCategoryLabel(item.type));
+      periods.add(getPeriodBucket(item.period));
+    }
+
+    return {
+      countries: [...countries].sort((a, b) => a.localeCompare(b)),
+      museums: [...museums].sort((a, b) => a.localeCompare(b)),
+      categories: [...categories].sort((a, b) => a.localeCompare(b)),
+      periods: [...periods].sort(
+        (a, b) => PERIOD_ORDER.indexOf(a) - PERIOD_ORDER.indexOf(b)
+      ),
+    };
+  }, [allItems]);
+
+  const hasActiveFilters = Boolean(search.trim() || country || museum || category || period);
+
+  // Filters ALWAYS run across all 100 objects, never just the first 24 loaded.
+  const filteredItems = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return allItems.filter((item) => {
+      if (q && !item.name.toLowerCase().includes(q)) return false;
+      if (country && item.country !== country) return false;
+      if (museum && item.museum !== museum) return false;
+      if (category && shortCategoryLabel(item.type) !== category) return false;
+      if (period && getPeriodBucket(item.period) !== period) return false;
+      return true;
+    });
+  }, [allItems, search, country, museum, category, period]);
+
+  const visibleItems = filteredItems.slice(0, visibleCount);
+  const remaining = Math.max(0, filteredItems.length - visibleCount);
+
+  const resetPaginationAnd = (setter) => (value) => {
+    setter(value);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const clearFilters = () => {
+    setSearch('');
+    setCountry('');
+    setMuseum('');
+    setCategory('');
+    setPeriod('');
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  return (
+    <main className="page-container">
+      {!hasActiveFilters && (
+        <section aria-labelledby="countries-heading">
+          <div className="section-header">
+            <h1 id="countries-heading" className="section-title">
+              Country Profiles
+            </h1>
+            <span className="section-meta">
+              Top {countryProfiles.length} countries by catalogued objects
+            </span>
+          </div>
+
+          <div className="card-grid">
+            {countryProfiles.map((profile) => (
+              <CountryCard key={profile.country} profile={profile} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="objects-heading">
+        <div className="section-header">
+          <h2 id="objects-heading" className="section-title">
+            Historical Objects
+          </h2>
+          <span className="section-meta">
+            Showing {visibleItems.length} of {filteredItems.length}
+            {hasActiveFilters ? ` matching (from ${allItems.length} total)` : ' verified open-access objects'}
+          </span>
+        </div>
+
+        <SearchFilter
+          search={search}
+          onSearchChange={resetPaginationAnd(setSearch)}
+          country={country}
+          onCountryChange={resetPaginationAnd(setCountry)}
+          museum={museum}
+          onMuseumChange={resetPaginationAnd(setMuseum)}
+          category={category}
+          onCategoryChange={resetPaginationAnd(setCategory)}
+          period={period}
+          onPeriodChange={resetPaginationAnd(setPeriod)}
+          countries={filterOptions.countries}
+          museums={filterOptions.museums}
+          categories={filterOptions.categories}
+          periods={filterOptions.periods}
+          onClear={clearFilters}
+          hasActiveFilters={hasActiveFilters}
+          resultCount={filteredItems.length}
+          totalCount={allItems.length}
+        />
+
+        {visibleItems.length > 0 ? (
+          <ItemGrid items={visibleItems} onSelect={setSelectedItem} />
+        ) : (
+          <div className="empty-state">
+            <h3>No objects match your filters</h3>
+            <p>Try clearing one or more filters or searching with a shorter word.</p>
+            <button type="button" className="btn-secondary" onClick={clearFilters}>
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        {remaining > 0 && (
+          <div className="load-more-wrap">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+            >
+              Load {Math.min(remaining, PAGE_SIZE)} more objects
+            </button>
+            <span className="load-status">
+              {visibleItems.length} of {filteredItems.length} loaded
+            </span>
+          </div>
+        )}
+      </section>
+
+      <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+    </main>
+  );
+}
