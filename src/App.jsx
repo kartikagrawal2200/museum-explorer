@@ -11,6 +11,7 @@ const MuseumPage = lazy(() => import('./pages/MuseumPage.jsx'));
 const MuseumsPage = lazy(() => import('./pages/MuseumsPage.jsx'));
 const About = lazy(() => import('./pages/About.jsx'));
 const Terms = lazy(() => import('./pages/Terms.jsx'));
+const Contact = lazy(() => import('./pages/Contact.jsx'));
 
 function PageLoader() {
   return (
@@ -40,6 +41,7 @@ function AppLayout() {
             <Route path="/museum/:name" element={<MuseumPage />} />
             <Route path="/about" element={<About />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/contact" element={<Contact />} />
           </Routes>
         </Suspense>
       </div>

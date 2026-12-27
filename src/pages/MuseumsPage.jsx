@@ -184,6 +184,25 @@ export default function MuseumsPage() {
         <div className="ed-museums-main">
           <div className="museums-filter-card" role="search" aria-label="Search and filter museums">
             <div className="museums-filter-controls museums-filter-controls-v2">
+              <div className="filter-field filter-field-location">
+                <label htmlFor="museum-location-select" className="filter-field-label">
+                  Museum location
+                </label>
+                <select
+                  id="museum-location-select"
+                  className="museums-country-select"
+                  value={locationFilter}
+                  onChange={(e) => setLocationFilter(e.target.value)}
+                >
+                  <option value="">All locations</option>
+                  {museumLocations.map(([loc]) => (
+                    <option key={loc} value={loc}>
+                      {loc}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <div className="filter-field filter-field-search">
                 <label htmlFor="museum-search-input" className="filter-field-label">
                   Search museums
@@ -212,25 +231,6 @@ export default function MuseumsPage() {
                   {originCountries.map(([countryName, count]) => (
                     <option key={countryName} value={countryName}>
                       {countryName} ({count})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="filter-field filter-field-location">
-                <label htmlFor="museum-location-select" className="filter-field-label">
-                  Museum location
-                </label>
-                <select
-                  id="museum-location-select"
-                  className="museums-country-select"
-                  value={locationFilter}
-                  onChange={(e) => setLocationFilter(e.target.value)}
-                >
-                  <option value="">All locations</option>
-                  {museumLocations.map(([loc]) => (
-                    <option key={loc} value={loc}>
-                      {loc}
                     </option>
                   ))}
                 </select>

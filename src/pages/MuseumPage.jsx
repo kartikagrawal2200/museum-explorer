@@ -31,7 +31,7 @@ export default function MuseumPage() {
     const licences = new Set();
     let museumCountry = 'Not recorded';
 
-    for (const item of items) {
+    for (const item of allMuseumItems) {
       if (item.museumCountry && item.museumCountry !== 'Not recorded') {
         museumCountry = item.museumCountry;
       }
@@ -46,10 +46,10 @@ export default function MuseumPage() {
     return {
       museumCountry,
       licences: [...licences],
-      countries: [...countries.entries()].sort((a, b) => b[1] - a[1]),
+      countries: [...countries.entries()].sort((a, b) => a[0].localeCompare(b[0])),
       categories: [...categories.entries()].sort((a, b) => b[1] - a[1]),
     };
-  }, [items]);
+  }, [allMuseumItems]);
 
   if (items.length === 0) {
     return (
@@ -117,26 +117,39 @@ export default function MuseumPage() {
       </section>
 
       <section>
-        <div className="section-header">
-          <h2 className="section-title">
-            {originFilter
-              ? `Objects from ${originFilter} at ${museumName}`
-              : `Objects at ${museumName}`}
-          </h2>
-          <div className="section-meta">
-            {items.length} {items.length === 1 ? 'object' : 'objects'}
-            {originFilter && (
-              <>
-                {' · '}
-                <button
-                  type="button"
-                  className="inline-accent-btn"
-                  onClick={() => setSearchParams({})}
-                >
-                  Show all {allMuseumItems.length} objects
-                </button>
-              </>
-            )}
+        <div className="section-header museum-objects-header">
+          <div>
+            <h2 className="section-title">
+              Objects kept in this museum, made in many countries
+            </h2>
+            <p className="section-meta">
+              Showing {items.length} of {allMuseumItems.length}{' '}
+              {allMuseumItems.length === 1 ? 'object' : 'objects'}
+              {originFilter ? ` made in ${originFilter}` : ''}
+            </p>
+          </div>
+
+          <div className="museum-made-in-control">
+            <label htmlFor="museum-made-in-select" className="filter-field-label">
+              Made in
+            </label>
+            <select
+              id="museum-made-in-select"
+              className="museums-origin-select"
+              value={originFilter}
+              onChange={(e) => {
+                const next = e.target.value;
+                if (next) setSearchParams({ country: next });
+                else setSearchParams({});
+              }}
+            >
+              <option value="">All countries ({allMuseumItems.length})</option>
+              {summary.countries.map(([country, count]) => (
+                <option key={country} value={country}>
+                  {country} ({count})
+                </option>
+              ))}
+            </select>
           </div>
         </div>
         <ItemGrid items={items} onSelect={setSelectedItem} />

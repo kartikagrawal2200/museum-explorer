@@ -4,6 +4,7 @@ import JourneyTimeline from '../components/JourneyTimeline.jsx';
 import Footer from '../components/Footer.jsx';
 import { getAllItems } from '../utils/loadItems.js';
 import {
+  formatKeptIn,
   getLargeImageUrl,
   getLicenceUrl,
   handleImageFallback,
@@ -159,6 +160,15 @@ export default function ItemPage() {
 
           <h1 className="item-page-title">{item.name}</h1>
 
+          <div className="detail-origin-banner">
+            <p>
+              <strong>Made in:</strong> {item.country}
+            </p>
+            <p>
+              <strong>Now kept in:</strong> {formatKeptIn(item)}
+            </p>
+          </div>
+
           {item.isMachineTranslated && (
             <span className="translated-badge">Machine translated</span>
           )}
@@ -289,8 +299,24 @@ export default function ItemPage() {
           </div>
 
           <div className="detail-section">
-            <h2 className="detail-heading">Journey timeline</h2>
+            <h2 className="detail-heading">How it reached the museum</h2>
             <JourneyTimeline journey={item.journey} />
+            {item.sourceUrl && (
+              <p className="about-attribution">
+                Source:{' '}
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-accent-link"
+                >
+                  {isOfficialMuseumUrl(item.sourceUrl)
+                    ? 'Official museum record'
+                    : 'Source record'}{' '}
+                  ↗
+                </a>
+              </p>
+            )}
           </div>
 
           {(item.originalName || item.originalHistory || item.originalTypeRaw) && (

@@ -69,6 +69,8 @@ export default function Navbar() {
           <NavLink to="/museums">Museums</NavLink>
 
           <NavLink to="/about">About</NavLink>
+
+          <NavLink to="/contact">Contact</NavLink>
         </nav>
       </div>
 

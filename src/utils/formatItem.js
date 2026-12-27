@@ -184,3 +184,21 @@ export function handleImageFallback(event, originalUrl) {
   img.dataset.fallbackApplied = '1';
   img.src = originalUrl;
 }
+
+/**
+ * Formats where an object is currently housed:
+ * "Museum Name, City, Country" (filling known city for The Met / Cleveland
+ * from their official location, and omitting city if "Not recorded").
+ */
+export function formatKeptIn(item) {
+  if (!item) return 'Not recorded';
+  const museum = item.museum && item.museum !== 'Not recorded' ? item.museum : '';
+  let city = item.museumCity && item.museumCity !== 'Not recorded' ? item.museumCity : '';
+  if (!city && museum === 'The Metropolitan Museum of Art') city = 'New York';
+  if (!city && museum === 'Cleveland Museum of Art') city = 'Cleveland';
+  const country =
+    item.museumCountry && item.museumCountry !== 'Not recorded' ? item.museumCountry : '';
+
+  const parts = [museum, city, country].filter(Boolean);
+  return parts.length > 0 ? parts.join(', ') : 'Not recorded';
+}
