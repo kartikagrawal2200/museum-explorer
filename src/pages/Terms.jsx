@@ -46,16 +46,11 @@ const TERMS_SECTIONS = [
     num: '06',
     title: 'Privacy',
     paragraphs: [
-      'Museum Explorer has no accounts, no login forms, no ads, and no analytics tracking in its code. We do not collect or store personal information.',
+      'Museum Explorer has no accounts, no login forms, no ads, and no analytics tracking in its code. We do not store personal information on our servers.',
+      'If you choose to submit the contact form on our Contact page, the details you enter (your name, email, topic, and message) are sent to our email inbox through Web3Forms under their own privacy policy.',
       "If you use the language selector, the site loads the free GTranslate website widget (powered by Google Translate). It saves your chosen language using a cookie (googtrans) and your browser's local storage (museum-explorer-lang) so your choice is remembered on future visits. When translating a page, GTranslate / Google Translate receives the page text and standard request data (such as your IP address) under their own privacy policies.",
       'This site is hosted on Vercel, loads fonts from Google Fonts, and loads object images directly from the source museums. Those services may receive standard technical request data (such as your IP address) under their own privacy policies.',
     ],
-  },
-  {
-    id: 'contact',
-    num: '07',
-    title: 'Contact',
-    paragraphs: ['contact'],
   },
 ];
 
@@ -106,24 +101,11 @@ export default function Terms() {
             <section key={sec.id} id={sec.id} className="ed-terms-section scroll-anchor">
               <span className="ed-terms-num">{sec.num}</span>
               <h2 className="ed-terms-title">{sec.title}</h2>
-              {sec.id === 'contact' ? (
-                <p className="ed-body">
-                  Questions or corrections? Email{' '}
-                  <a
-                    href="mailto:kapex.support@gmail.com"
-                    className="inline-accent-link"
-                  >
-                    kapex.support@gmail.com
-                  </a>
-                  .
+              {sec.paragraphs.map((text, idx) => (
+                <p key={idx} className="ed-body">
+                  {text}
                 </p>
-              ) : (
-                sec.paragraphs.map((text, idx) => (
-                  <p key={idx} className="ed-body">
-                    {text}
-                  </p>
-                ))
-              )}
+              ))}
             </section>
           ))}
         </article>

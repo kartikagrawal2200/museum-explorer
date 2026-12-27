@@ -1,4 +1,5 @@
 import {
+  formatKeptIn,
   getCardDescription,
   getCardImageUrl,
   handleImageFallback,
@@ -55,7 +56,14 @@ export default function ItemCard({ item, onSelect }) {
 
         <p className="card-description">{description}</p>
 
-        <p className="card-museum">{item.museum}</p>
+        <div className="card-origin-lines">
+          <p className="card-origin-line">
+            <strong>Made in:</strong> {item.country}
+          </p>
+          <p className="card-origin-line">
+            <strong>Now kept in:</strong> {formatKeptIn(item)}
+          </p>
+        </div>
 
         <span className="card-link">
           Explore this object <span aria-hidden="true">↗</span>

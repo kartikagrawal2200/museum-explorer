@@ -17,6 +17,7 @@ export default function Footer() {
           <h3 className="footer-heading">Explore &amp; Sources</h3>
           <div className="footer-link-row">
             <Link to="/about">About</Link>
+            <Link to="/contact">Contact</Link>
             <Link to="/terms">Terms of Service</Link>
             <a
               href="https://metmuseum.github.io/"
