@@ -1320,21 +1320,55 @@ select:focus-visible {
   .site-nav {
     order: 3;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin-left: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2px !important;
-    padding-top: 6px;
+    display: flex;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    padding: 0 2px;
     border-top: 1px solid var(--line);
-    text-align: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    box-sizing: border-box;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Center the row when links fit; align left so nothing clips when scrolling */
+  .site-nav > :first-child {
+    margin-left: auto;
+  }
+
+  .site-nav > :last-child {
+    margin-right: auto;
   }
 
   .site-nav a,
   .site-nav .nav-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    font-size: 0.82rem;
-    padding: 6px 2px;
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: 13px;
+    line-height: 1.2;
     white-space: nowrap;
+  }
+
+  .site-nav a::after,
+  .site-nav .nav-btn::after {
+    bottom: 6px;
+    height: 2px;
+    background: var(--accent) !important;
   }
 
   /* Hero: 6 small floating object thumbnails (3 above, 3 below) */
