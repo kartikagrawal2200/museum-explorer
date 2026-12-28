@@ -1,4 +1,4 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
@@ -22,6 +22,13 @@ function PageLoader() {
   );
 }
 
+function ReadySignal() {
+  useEffect(() => {
+    window.__meHideLoader?.();
+  }, []);
+  return null;
+}
+
 function AppLayout() {
   const location = useLocation();
   const isItemPage = location.pathname.startsWith('/item/');
@@ -33,6 +40,7 @@ function AppLayout() {
 
       <div key={location.pathname} className="page-fade">
         <Suspense fallback={<PageLoader />}>
+          <ReadySignal />
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/item/:id" element={<ItemPage />} />

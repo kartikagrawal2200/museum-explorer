@@ -1,10 +1,125 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="app-loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Museum Explorer — Historical Objects Worldwide</title>
+    <style>
+      /* Critical inline styles so the cream loading screen paints before JS or CSS files load */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f7f5f0;
+        color: #1c2230;
+      }
+
+      html.app-loading,
+      html.app-loading body {
+        overflow: hidden;
+      }
+
+      /* Keep header, page content and footer hidden until the loader fades out */
+      #root {
+        visibility: hidden;
+        opacity: 0;
+      }
+
+      html.app-ready #root {
+        visibility: visible;
+        opacity: 1;
+        transition: opacity 0.35s ease;
+      }
+
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: #f7f5f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+
+      #boot-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .boot-loader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        text-align: center;
+      }
+
+      .boot-loader-title {
+        font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        font-size: clamp(2.1rem, 5vw, 3.8rem);
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        line-height: 1.15;
+        color: #1c2230;
+      }
+
+      .boot-loader-line {
+        width: min(320px, 72vw);
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #24408e, transparent);
+        transform-origin: center center;
+        animation: bootLineDraw 0.6s ease both;
+      }
+
+      .boot-loader-sub {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #24408e;
+        opacity: 0.85;
+      }
+
+      @keyframes bootLineDraw {
+        from {
+          transform: scaleX(0);
+          opacity: 0.4;
+        }
+        to {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .boot-loader-line {
+          animation: none !important;
+        }
+
+        #boot-loader,
+        html.app-ready #root {
+          transition: none !important;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #boot-loader {
+          display: none !important;
+        }
+        #root {
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+      </style>
+    </noscript>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -13,7 +128,56 @@
     />
   </head>
   <body>
+    <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading Museum Explorer">
+      <div class="boot-loader-inner">
+        <span class="boot-loader-title notranslate">Museum Explorer</span>
+        <div class="boot-loader-line" aria-hidden="true"></div>
+        <span class="boot-loader-sub">OPEN-ACCESS WORLD HERITAGE</span>
+      </div>
+    </div>
+
     <div id="root"></div>
+
+    <script>
+      (function () {
+        var startedAt = Date.now();
+        var minMs = 650;
+        var maxMs = 4000;
+        var hidden = false;
+        var maxTimer = null;
+
+        function revealAndFade() {
+          if (hidden) return;
+          hidden = true;
+          if (maxTimer) {
+            clearTimeout(maxTimer);
+            maxTimer = null;
+          }
+          var html = document.documentElement;
+          var loader = document.getElementById('boot-loader');
+          html.classList.add('app-ready');
+          html.classList.remove('app-loading');
+          if (!loader) return;
+          loader.classList.add('is-done');
+          setTimeout(function () {
+            if (loader.parentNode) loader.parentNode.removeChild(loader);
+          }, 560);
+        }
+
+        function requestHide() {
+          if (hidden) return;
+          var wait = Math.max(0, minMs - (Date.now() - startedAt));
+          setTimeout(revealAndFade, wait);
+        }
+
+        // Called once by React after the initial route finishes loading
+        window.__meHideLoader = requestHide;
+
+        // Safety fallback: never let the loader get stuck longer than 4 seconds
+        maxTimer = setTimeout(revealAndFade, maxMs);
+      })();
+    </script>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

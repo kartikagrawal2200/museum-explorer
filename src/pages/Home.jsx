@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import CinematicIntro from '../components/CinematicIntro.jsx';
 import HeroSection from '../components/HeroSection.jsx';
 import StoryChrome from '../components/StoryChrome.jsx';
 import StoryIntro from '../components/StoryIntro.jsx';
@@ -118,7 +117,6 @@ export default function Home() {
 
   return (
     <>
-      <CinematicIntro />
       <StoryChrome />
 
       {/* Chapter 1: Cinematic Spotlight Hero with 3D floating objects */}
