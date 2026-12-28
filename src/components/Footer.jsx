@@ -11,6 +11,9 @@ export default function Footer() {
             Exploring open-access historical objects worldwide. Missing facts are shown as
             &ldquo;Not recorded&rdquo; — never invented.
           </p>
+          <p className="footer-note">
+            An independent project. Not affiliated with Europeana or any museum shown here.
+          </p>
         </div>
 
         <div className="footer-links">
