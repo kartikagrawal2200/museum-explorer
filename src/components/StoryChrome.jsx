@@ -9,7 +9,6 @@ const CHAPTERS = [
 ];
 
 export default function StoryChrome() {
-  const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
   const [activeId, setActiveId] = useState('chapter-hero');
 
@@ -18,9 +17,6 @@ export default function StoryChrome() {
 
     const update = () => {
       const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-      setProgress(pct);
       setShowTop(scrollTop > 480);
 
       // Highlight current visible chapter
@@ -59,29 +55,23 @@ export default function StoryChrome() {
 
   return (
     <>
-      {/* Thin gold reading progress bar */}
-      <div className="story-progress-track" aria-hidden="true">
-        <div
-          className="story-progress-bar"
-          style={{ transform: `scaleX(${progress / 100})` }}
-        />
-      </div>
-
-      {/* Subtle right-edge chapter navigation (desktop only) */}
-      <nav className="chapter-nav" aria-label="Story chapters">
-        {CHAPTERS.map((ch) => (
-          <button
-            key={ch.id}
-            type="button"
-            className={`chapter-nav-btn ${activeId === ch.id ? 'is-active' : ''}`}
-            onClick={() => jumpTo(ch.id)}
-            aria-label={`Jump to ${ch.label}`}
-          >
-            <span className="chapter-nav-label">{ch.label}</span>
-            <span className="chapter-nav-dot" aria-hidden="true" />
-          </button>
-        ))}
-      </nav>
+      {/* Subtle right-edge chapter navigation (desktop only, hidden while hero is active) */}
+      {activeId !== 'chapter-hero' && (
+        <nav className="chapter-nav" aria-label="Story chapters">
+          {CHAPTERS.map((ch) => (
+            <button
+              key={ch.id}
+              type="button"
+              className={`chapter-nav-btn ${activeId === ch.id ? 'is-active' : ''}`}
+              onClick={() => jumpTo(ch.id)}
+              aria-label={`Jump to ${ch.label}`}
+            >
+              <span className="chapter-nav-label">{ch.label}</span>
+              <span className="chapter-nav-dot" aria-hidden="true" />
+            </button>
+          ))}
+        </nav>
+      )}
 
       {/* Back to top pill */}
       {showTop && (

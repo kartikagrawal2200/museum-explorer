@@ -1,0 +1,455 @@
+/* =========================================================
+   1. SOLID ESPRESSO FIXED NAVBAR
+   Opaque on every route, including after scrolling.
+   Content always starts below var(--nav-height).
+   ========================================================= */
+.site-header.site-header-glass {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 40 !important;
+  min-height: 56px;
+  background: #382D28 !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: 2px solid #5674C9 !important;
+  border-bottom: 2px solid #5674C9 !important;
+  box-shadow: 0 2px 12px rgba(56, 45, 40, 0.18) !important;
+  transition: background-color 0.2s ease, border-bottom-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Computer view of the home page: consistent semi-transparent header at top & scrolled */
+@media (min-width: 900px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  .site-header.site-header-glass[data-home="true"],
+  .site-header.site-header-glass[data-home="true"].is-transparent {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    background: rgba(56, 45, 40, 0.72) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid rgba(237, 232, 223, 0.24) !important;
+    box-shadow: 0 2px 12px rgba(20, 14, 12, 0.2) !important;
+  }
+
+  .site-header.site-header-glass[data-home="true"] .site-header-inner {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 6px 28px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* Home page inside front section (mobile keeps existing rule) */
+.site-header.site-header-glass.is-transparent {
+  background: rgba(56, 45, 40, 0.65) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.site-header.site-header-glass.is-transparent .museum-logo-text,
+.site-header.site-header-glass.is-transparent .site-nav a,
+.site-header.site-header-glass.is-transparent .site-nav .nav-btn,
+.site-header.site-header-glass.is-transparent .nav-lang-btn,
+.site-header.site-header-glass.is-transparent .nav-search-btn {
+  text-shadow: 0 2px 10px rgba(24, 18, 15, 0.72);
+}
+
+.site-header.site-header-glass.is-solid {
+  background: #382D28 !important;
+  background-image: none !important;
+}
+
+.site-header.site-header-glass .header-accent-stripe {
+  display: none !important;
+}
+
+.site-header.site-header-glass .site-header-inner {
+  min-height: 56px;
+  padding: 6px 28px;
+}
+
+.site-header.site-header-glass .museum-logo-icon {
+  width: 30px !important;
+  height: 30px !important;
+  color: #EDE8DF !important;
+}
+
+.site-header.site-header-glass .museum-logo-text {
+  font-size: 20px !important;
+  color: #EDE8DF !important;
+}
+
+.site-header.site-header-glass .site-nav,
+.site-header.site-header-glass .site-nav a,
+.site-header.site-header-glass .site-nav .nav-btn,
+.site-header.site-header-glass .nav-lang-btn,
+.site-header.site-header-glass .nav-search-btn {
+  color: #EDE8DF !important;
+  font-size: 13px !important;
+}
+
+.site-header.site-header-glass .site-nav a:hover,
+.site-header.site-header-glass .site-nav a.active,
+.site-header.site-header-glass .site-nav .nav-btn:hover {
+  color: #FFFFFF !important;
+}
+
+.site-header.site-header-glass .site-nav a::after,
+.site-header.site-header-glass .site-nav .nav-btn::after {
+  background: #5674C9 !important;
+}
+
+.site-header.site-header-glass .nav-lang-btn,
+.site-header.site-header-glass .nav-search-btn {
+  background: rgba(237, 232, 223, 0.1) !important;
+  border: 1px solid rgba(237, 232, 223, 0.28) !important;
+  color: #EDE8DF !important;
+}
+
+.site-header.site-header-glass .nav-lang-btn:hover,
+.site-header.site-header-glass .nav-search-btn:hover {
+  background: rgba(86, 116, 201, 0.28) !important;
+  border-color: #5674C9 !important;
+  color: #FFFFFF !important;
+}
+
+/* Push all inner pages below the real measured navbar height (--nav-h) */
+.ed-page,
+.item-page,
+.profile-page,
+.contact-page,
+.museums-page {
+  padding-top: calc(var(--nav-h, 68px) + 28px) !important;
+}
+
+/* Object page split-pane: sits strictly BELOW the fixed navbar */
+.item-shell {
+  margin-top: var(--nav-h, 68px) !important;
+  height: calc(100vh - var(--nav-h, 68px)) !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) !important;
+  overflow: hidden !important;
+  background: #E5DFD3 !important;
+  border-top: 1px solid rgba(56, 45, 40, 0.14) !important;
+}
+
+.item-left-pane {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: #EFEBE2 !important;
+}
+
+.item-right-pane {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  background: #E5DFD3 !important;
+}
+
+.item-right-pane .item-details-panel {
+  padding: 28px 32px 40px !important;
+}
+
+/* Mobile & small tablets: single column, normal scrolling, nothing hidden */
+@media (max-width: 960px) {
+  .item-shell {
+    margin-top: var(--nav-h, 112px) !important;
+    height: auto !important;
+    min-height: calc(100vh - var(--nav-h, 112px)) !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: visible !important;
+  }
+
+  .item-left-pane {
+    height: auto !important;
+    overflow: visible !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid rgba(56, 45, 40, 0.14) !important;
+  }
+
+  .item-right-pane {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .item-right-pane .item-details-panel {
+    padding: 20px 16px 32px !important;
+  }
+}
+
+/* Ensure section anchors and sticky panels never hide behind the navbar */
+section,
+.scroll-anchor,
+[id] {
+  scroll-margin-top: calc(var(--nav-h, 68px) + 16px);
+}
+
+.ed-terms-toc,
+.ed-country-sidebar {
+  top: calc(var(--nav-h, 68px) + 24px) !important;
+  max-height: calc(100vh - var(--nav-h, 68px) - 48px) !important;
+}
+
+/* =========================================================
+   2. HERO: BIGGER, LONGER CYLINDER CARDS (32vmin × 64vmin)
+   Starts from the very top behind the transparent home navbar.
+   ========================================================= */
+#chapter-hero.moving-fan-section {
+  position: relative;
+  width: 100%;
+  height: 250vh;
+  padding-top: 0;
+  background: #382D28 !important;
+  color: #EDE8DF !important;
+  box-sizing: border-box;
+}
+
+.moving-fan-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 500px;
+  overflow: hidden;
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  cursor: pointer;
+  background:
+    radial-gradient(ellipse 62% 68% at 58% 42%, rgba(86, 116, 201, 0.14) 0%, transparent 66%),
+    #382D28;
+}
+
+/* Concentric click-ripple canvas strictly inside Section 1 */
+.hero-ripple-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 118;
+}
+
+.moving-fan-pivot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  z-index: 1;
+}
+
+/* Outer card moved ONLY by rAF transform/opacity (NO transition on transform!) */
+.moving-fan-card {
+  position: absolute;
+  left: -16vmin;
+  top: -32vmin;
+  width: 32vmin;
+  height: 64vmin;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  --mx: 50%;
+  --my: 50%;
+  --glow-o: 0;
+}
+
+/* Inner wrapper handles ONLY border-radius, lift, and cursor border glow */
+.moving-fan-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2.5vmin;
+  overflow: hidden;
+  background: #F8F5EF;
+  box-shadow: 0 24px 52px rgba(20, 14, 12, 0.5);
+  transition: border-radius 0.28s ease, transform 0.28s ease;
+}
+
+/* Subtle static edge */
+.moving-fan-card-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(237, 232, 223, 0.32);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Cursor-following border glow masked strictly to the card edge */
+.moving-fan-card-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    rgba(248, 245, 239, 0.98) 0%,
+    rgba(86, 116, 201, 0.78) 34%,
+    transparent 68%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--glow-o, 0);
+  transition: opacity 0.25s ease;
+}
+
+.moving-fan-card:hover .moving-fan-card-inner,
+.moving-fan-card:focus-visible .moving-fan-card-inner {
+  border-radius: 4vmin;
+  transform: translateY(-8px);
+}
+
+.moving-fan-card:focus-visible {
+  outline: 2px solid #5674C9 !important;
+  outline-offset: 4px;
+}
+
+.moving-fan-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.moving-fan-scrim {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52%;
+  height: 44%;
+  pointer-events: none;
+  z-index: 120;
+  background: radial-gradient(ellipse at 10% 92%, rgba(56, 45, 40, 0.92) 0%, rgba(56, 45, 40, 0.5) 46%, transparent 76%);
+}
+
+.moving-fan-heading-wrap {
+  position: absolute;
+  left: 56px;
+  bottom: 56px;
+  max-width: 520px;
+  z-index: 125;
+  pointer-events: none;
+}
+
+.moving-fan-heading {
+  margin: 0;
+  font-family: 'Gloock', 'DM Serif Display', Georgia, serif !important;
+  font-size: clamp(3.2rem, 6.2vw, 5.4rem);
+  font-weight: 400 !important;
+  line-height: 0.98 !important;
+  letter-spacing: 0.01em;
+  word-spacing: 0.05em;
+  color: #EDE8DF !important;
+  text-shadow: 0 6px 26px rgba(20, 14, 12, 0.55);
+}
+
+/* Mobile (< 900px): cards 40vw × 72vw, no cursor glow on touch */
+@media (max-width: 899px) {
+  .site-header.site-header-glass .site-header-inner {
+    padding: 8px 14px;
+  }
+
+  .site-header.site-header-glass .site-nav {
+    border-top: 1px solid rgba(237, 232, 223, 0.14) !important;
+  }
+
+  .site-header.site-header-glass .site-nav a,
+  .site-header.site-header-glass .site-nav .nav-btn {
+    font-size: 13px !important;
+  }
+
+  #chapter-hero.moving-fan-section {
+    height: 220vh;
+  }
+
+  .moving-fan-sticky {
+    min-height: 460px;
+  }
+
+  .moving-fan-pivot {
+    transform-style: flat;
+  }
+
+  .moving-fan-card {
+    left: -20vw;
+    top: -36vw;
+    width: 40vw;
+    height: 72vw;
+  }
+
+  .moving-fan-card-inner::after {
+    display: none;
+  }
+
+  .moving-fan-card:hover .moving-fan-card-inner {
+    border-radius: 2.5vmin;
+    transform: none;
+  }
+
+  .moving-fan-scrim {
+    width: 100%;
+    height: 36%;
+    background: linear-gradient(0deg, rgba(56, 45, 40, 0.94) 0%, rgba(56, 45, 40, 0.5) 55%, transparent 100%);
+  }
+
+  .moving-fan-heading-wrap {
+    left: 20px;
+    right: 20px;
+    bottom: 28px;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .moving-fan-heading {
+    font-size: clamp(2.4rem, 10vw, 3.3rem);
+    line-height: 1.02 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #chapter-hero.moving-fan-section {
+    height: calc(100svh + var(--nav-height, 68px));
+    min-height: 560px;
+  }
+
+  .moving-fan-sticky {
+    position: relative;
+    top: 0;
+  }
+
+  .moving-fan-card-inner,
+  .moving-fan-card-inner::after {
+    transition: none !important;
+  }
+}
