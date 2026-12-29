@@ -1,73 +1,30 @@
 /* =========================================================
-   1. SOLID ESPRESSO FIXED NAVBAR
-   Opaque on every route, including after scrolling.
-   Content always starts below var(--nav-height).
+   1. SHARED HEADER ON EVERY PAGE (EXACT HOME PAGE DESIGN)
+   Same full width, height, padding, semi-transparent dark glass,
+   blur, top blue line, thin light bottom line, logo & menu.
    ========================================================= */
 .site-header.site-header-glass {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
   right: 0 !important;
+  width: 100% !important;
   z-index: 40 !important;
   min-height: 56px;
-  background: #382D28 !important;
+  box-sizing: border-box !important;
+  background: rgba(56, 45, 40, 0.72) !important;
   background-image: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   border-top: 2px solid #5674C9 !important;
-  border-bottom: 2px solid #5674C9 !important;
-  box-shadow: 0 2px 12px rgba(56, 45, 40, 0.18) !important;
-  transition: background-color 0.2s ease, border-bottom-color 0.2s ease, box-shadow 0.2s ease;
+  border-bottom: 1px solid rgba(237, 232, 223, 0.24) !important;
+  box-shadow: 0 2px 12px rgba(20, 14, 12, 0.2) !important;
 }
 
-/* Computer view of the home page: consistent semi-transparent header at top & scrolled */
 @media (min-width: 900px) {
   html {
     scrollbar-gutter: stable;
   }
-
-  .site-header.site-header-glass[data-home="true"],
-  .site-header.site-header-glass[data-home="true"].is-transparent {
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    background: rgba(56, 45, 40, 0.72) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    border-bottom: 1px solid rgba(237, 232, 223, 0.24) !important;
-    box-shadow: 0 2px 12px rgba(20, 14, 12, 0.2) !important;
-  }
-
-  .site-header.site-header-glass[data-home="true"] .site-header-inner {
-    width: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding: 6px 28px !important;
-    box-sizing: border-box !important;
-  }
-}
-
-/* Home page inside front section (mobile keeps existing rule) */
-.site-header.site-header-glass.is-transparent {
-  background: rgba(56, 45, 40, 0.65) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border-bottom-color: transparent !important;
-  box-shadow: none !important;
-}
-
-.site-header.site-header-glass.is-transparent .museum-logo-text,
-.site-header.site-header-glass.is-transparent .site-nav a,
-.site-header.site-header-glass.is-transparent .site-nav .nav-btn,
-.site-header.site-header-glass.is-transparent .nav-lang-btn,
-.site-header.site-header-glass.is-transparent .nav-search-btn {
-  text-shadow: 0 2px 10px rgba(24, 18, 15, 0.72);
-}
-
-.site-header.site-header-glass.is-solid {
-  background: #382D28 !important;
-  background-image: none !important;
 }
 
 .site-header.site-header-glass .header-accent-stripe {
@@ -75,8 +32,12 @@
 }
 
 .site-header.site-header-glass .site-header-inner {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
   min-height: 56px;
-  padding: 6px 28px;
+  padding: 6px 28px !important;
+  box-sizing: border-box !important;
 }
 
 .site-header.site-header-glass .museum-logo-icon {

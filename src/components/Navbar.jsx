@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import Logo from './Logo.jsx';
 import LanguageSelector from './LanguageSelector.jsx';
@@ -7,42 +7,8 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const headerRef = useRef(null);
-  const isHome = location.pathname === '/';
-  const [inHero, setInHero] = useState(isHome);
 
-  // Keep see-through navbar while scrolling inside #chapter-hero;
-  // switch to solid espresso only when the next section reaches the bottom edge of the navbar.
-  useEffect(() => {
-    if (!isHome) {
-      setInHero(false);
-      return undefined;
-    }
-
-    const checkHero = () => {
-      const hero = document.getElementById('chapter-hero');
-      const headerH = headerRef.current?.getBoundingClientRect().height || 58;
-      if (!hero) {
-        setInHero(true);
-        return;
-      }
-      setInHero(hero.getBoundingClientRect().bottom > headerH);
-    };
-
-    checkHero();
-    const t1 = setTimeout(checkHero, 80);
-    const t2 = setTimeout(checkHero, 300);
-
-    window.addEventListener('scroll', checkHero, { passive: true });
-    window.addEventListener('resize', checkHero);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      window.removeEventListener('scroll', checkHero);
-      window.removeEventListener('resize', checkHero);
-    };
-  }, [isHome]);
-
-  // Measure the real rendered navbar height and expose it as --nav-height
+  // Measure the real rendered navbar height and expose it as --nav-h
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return undefined;
@@ -92,14 +58,8 @@ export default function Navbar() {
     }
   };
 
-  const isTransparent = isHome && inHero;
-
   return (
-    <header
-      ref={headerRef}
-      data-home={isHome ? 'true' : 'false'}
-      className={`site-header site-header-glass${isTransparent ? ' is-transparent' : ''}`}
-    >
+    <header ref={headerRef} className="site-header site-header-glass">
       <div className="site-header-inner">
         <Logo />
 
