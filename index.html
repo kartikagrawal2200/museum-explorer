@@ -6,13 +6,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Museum Explorer — Historical Objects Worldwide</title>
     <style>
-      /* Critical inline styles so the cream loading screen paints before JS or CSS files load */
+      /* Critical inline styles so the loading screen paints before JS or CSS files load */
       html,
       body {
         margin: 0;
         padding: 0;
-        background: #f7f5f0;
-        color: #1c2230;
+        background: #382D28;
+        color: #EDE8DF;
       }
 
       html.app-loading,
@@ -36,7 +36,7 @@
         position: fixed;
         inset: 0;
         z-index: 99999;
-        background: #f7f5f0;
+        background: #382D28;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -61,18 +61,18 @@
       }
 
       .boot-loader-title {
-        font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+        font-family: 'Gloock', 'Cormorant Garamond', Georgia, serif;
         font-size: clamp(2.1rem, 5vw, 3.8rem);
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        line-height: 1.15;
-        color: #1c2230;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        line-height: 1.05;
+        color: #EDE8DF;
       }
 
       .boot-loader-line {
         width: min(320px, 72vw);
-        height: 1px;
-        background: linear-gradient(90deg, transparent, #24408e, transparent);
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #5674C9, transparent);
         transform-origin: center center;
         animation: bootLineDraw 0.6s ease both;
       }
@@ -83,8 +83,8 @@
         font-weight: 600;
         letter-spacing: 0.24em;
         text-transform: uppercase;
-        color: #24408e;
-        opacity: 0.85;
+        color: #EDE8DF;
+        opacity: 0.78;
       }
 
       @keyframes bootLineDraw {
@@ -123,13 +123,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Serif+Display&family=Gloock&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading Museum Explorer">
       <div class="boot-loader-inner">
+        <svg
+          width="56"
+          height="56"
+          viewBox="0 0 48 48"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M8 43V22a16 16 0 0132 0v21M16 43V24a8 8 0 0116 0v19M4 43h40"
+            stroke="#5674C9"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
         <span class="boot-loader-title notranslate">Museum Explorer</span>
         <div class="boot-loader-line" aria-hidden="true"></div>
         <span class="boot-loader-sub">OPEN-ACCESS WORLD HERITAGE</span>

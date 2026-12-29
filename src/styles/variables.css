@@ -1,43 +1,63 @@
 /* =========================================================
-   IVORY GALLERY — Single Source of Truth CSS Variables
+   CASHMERE & ESPRESSO PALETTE — Single Source of Truth
+   Softer warm palette below the espresso front page.
    ========================================================= */
 :root {
-  --bg: #f7f5f0;
-  --surface: #ffffff;
-  --text: #1c2230;
-  --muted: #5d6475;
-  --accent: #24408e;
-  --line: #d9d5cb;
+  --cashmere: #E5DFD3;
+  --espresso: #382D28;
+  --blue: #5674C9;
+  --paper: #EFEBE2;
 
-  /* Derived gallery tokens built from the 6 core variables */
-  --surface-hover: #fcfbf8;
-  --pedestal: #f0ede5;
-  --pedestal-center: #faf8f3;
-  --accent-hover: #1b3270;
-  --accent-soft: rgba(36, 64, 142, 0.08);
-  --accent-tint: rgba(36, 64, 142, 0.14);
+  /* Semantic tokens mapped directly to the 4-colour system */
+  --bg: var(--cashmere);
+  --bg-alt: var(--cashmere);
+  --surface: var(--paper);
+  --text: var(--espresso);
+  --muted: #5A4E47;
+  --accent: var(--blue);
+  --accent-text: #FFFFFF;
+  --line: rgba(56, 45, 40, 0.16);
+
+  /* Photo frames use warm paper so museum objects remain crystal clear */
+  --pedestal: var(--paper);
+  --pedestal-center: var(--paper);
+
+  /* Real navbar height (measured live by ResizeObserver in Navbar.jsx) */
+  --nav-h: 58px;
+  --nav-height: var(--nav-h);
+
+  --surface-hover: #E9E4D9;
+  --accent-hover: #4662B4;
+  --accent-soft: rgba(86, 116, 201, 0.12);
+  --accent-tint: rgba(86, 116, 201, 0.2);
   --border: var(--line);
-  --border-hover: var(--accent);
-  --text-body: #32394a;
+  --border-hover: rgba(86, 116, 201, 0.6);
+  --text-body: #4A3E38;
   --text-muted: var(--muted);
-  --shadow: 0 12px 32px rgba(28, 34, 48, 0.08);
-  --shadow-lg: 0 22px 54px rgba(28, 34, 48, 0.12);
+  --shadow: 0 8px 22px rgba(56, 45, 40, 0.08);
+  --shadow-lg: 0 14px 32px rgba(56, 45, 40, 0.12);
 
-  /* Typography with Hindi (Devanagari) & Tamil fallbacks */
-  --font-serif: 'Cormorant Garamond', 'Noto Sans Devanagari', 'Noto Sans Tamil', Georgia, serif;
+  --font-serif: 'Gloock', 'Cormorant Garamond', 'Noto Sans Devanagari', 'Noto Sans Tamil', Georgia, serif;
   --font-sans: 'Inter', 'Noto Sans Devanagari', 'Noto Sans Tamil', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Legacy aliases mapped cleanly onto Ivory Gallery variables */
-  --story-bg: var(--bg);
-  --story-surface: var(--surface);
-  --story-ivory: var(--text);
+  /* Legacy aliases */
+  --story-bg: var(--cashmere);
+  --story-surface: var(--paper);
+  --story-ivory: var(--espresso);
   --story-ivory-muted: var(--muted);
-  --story-gold: var(--accent);
+  --story-gold: var(--blue);
   --story-gold-bright: var(--accent-hover);
   --story-border: var(--line);
-  --cine-black: var(--bg);
-  --cine-charcoal: var(--surface);
-  --cine-ivory: var(--text);
-  --cine-gold: var(--accent);
+  --cine-black: var(--cashmere);
+  --cine-charcoal: var(--paper);
+  --cine-ivory: var(--espresso);
+  --cine-gold: var(--blue);
   --cine-gold-bright: var(--accent-hover);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --nav-h: 112px;
+    --nav-height: var(--nav-h);
+  }
 }

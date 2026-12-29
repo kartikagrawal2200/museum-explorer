@@ -1,0 +1,939 @@
+/* =========================================================
+   1. PLAIN FADE-IN REVEAL (headings)
+   ========================================================= */
+.plain-fade-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.plain-fade-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   2. PLAIN BLUE DOUBLE-ARCH LOGO EVERYWHERE (#5674C9)
+   Single colour, no red or white offset lines, no glow.
+   ========================================================= */
+.museum-logo {
+  position: relative;
+  z-index: 6;
+}
+
+.museum-logo-icon,
+.site-header.site-header-glass .museum-logo-icon,
+.site-footer .museum-logo-icon {
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  color: #5674C9 !important;
+}
+
+.museum-logo-icon path,
+.site-header.site-header-glass .museum-logo-icon path,
+.site-footer .museum-logo-icon path {
+  stroke: #5674C9 !important;
+  fill: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+}
+
+.site-footer .museum-logo-text {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  color: #EDE8DF !important;
+}
+
+/* =========================================================
+   3. SOFTER CASHMERE & PAPER PALETTE BELOW FRONT PAGE
+   Page & sections: #E5DFD3 | Cards, boxes & frames: #EFEBE2
+   Text: #382D28 | Navbar & Footer: #382D28 bg, #EDE8DF text
+   Buttons, accent lines & active dots: #5674C9 (white btn text)
+   ========================================================= */
+html,
+body {
+  background-color: #E5DFD3 !important;
+  color: #382D28 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+body::before {
+  background: #E5DFD3 !important;
+}
+
+/* Headings: Gloock 400, espresso */
+.story-display-heading,
+.story-timeline-title,
+.story-feature-title,
+.gw-title,
+.gw-mobile-title,
+.ed-display-title,
+.ed-row-heading,
+.ed-terms-title,
+.ed-group-title,
+.ed-ex-title,
+.item-page-title,
+.profile-title,
+.section-title,
+.card-title,
+.museum-card-title,
+.contact-title {
+  font-family: 'Gloock', 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  line-height: 1.08 !important;
+  color: #382D28 !important;
+}
+
+.story-display-heading,
+.ed-display-title {
+  font-size: clamp(32px, 5vw, 58px) !important;
+}
+
+/* Cashmere sections below hero and all inner pages */
+.below-hero,
+#chapter-intro,
+.story-intro,
+.cinematic-intro-band,
+#chapter-timeline,
+.story-timeline-section,
+.landing-main,
+.page-container,
+#objects-section,
+.category-section,
+#countries-section,
+.ed-page,
+.ed-banner,
+.ed-terms-header,
+.ed-stats-band,
+.item-page,
+.profile-page,
+.contact-page,
+.museums-page {
+  background: #E5DFD3 !important;
+  color: #382D28 !important;
+}
+
+/* Gallery walk section: exact viewport below navbar, equal left/right gaps so card is centred */
+#chapter-gallery-walk,
+.gallery-walk-section {
+  --gap: clamp(20px, 4vh, 40px);
+  --side-gap: clamp(136px, 11vw, 156px);
+  position: relative;
+  overflow: hidden !important;
+  background: #E5DFD3 !important;
+  color: #382D28 !important;
+  height: calc(100dvh - var(--nav-h, 58px));
+  min-height: 0 !important;
+  padding: var(--gap) var(--side-gap) !important;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(56, 45, 40, 0.14);
+  border-bottom: 1px solid rgba(56, 45, 40, 0.14);
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  #chapter-gallery-walk,
+  .gallery-walk-section {
+    height: auto !important;
+    padding: 28px 16px !important;
+    display: block;
+  }
+}
+
+.gw-spotlight {
+  display: none !important;
+}
+
+/* Bordered boxes for major home sections & related content */
+.category-section,
+#countries-section {
+  background: #EFEBE2 !important;
+  border: 1px solid rgba(56, 45, 40, 0.16) !important;
+  border-radius: 14px !important;
+  padding: 24px !important;
+  margin-top: 24px;
+}
+
+/* Footer: espresso bg, cashmere text */
+.site-footer {
+  background: #382D28 !important;
+  border-top: 2px solid #5674C9 !important;
+  color: #EDE8DF !important;
+}
+
+.site-footer .footer-note,
+.site-footer .footer-heading,
+.site-footer .footer-disclaimer {
+  color: rgba(237, 232, 223, 0.82) !important;
+}
+
+.site-footer .footer-link-row a {
+  color: #EDE8DF !important;
+}
+
+.site-footer .footer-link-row a:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline;
+  text-decoration-color: #5674C9;
+}
+
+/* Cards, filters, detail boxes, panels, modals, inputs: paper (#EFEBE2) */
+.object-card,
+.story-timeline-card,
+.category-tile,
+.museum-card,
+.ed-exhibition-row,
+.ed-source-card,
+.detail-section,
+.profile-header,
+.filter-bar,
+.museums-filter-card,
+.empty-state,
+.modal-square,
+.modal-body,
+.contact-form-card,
+.detail-origin-banner,
+.back-to-top-btn,
+.lang-menu,
+.gw-mobile-card,
+.item-left-top,
+.credits-box,
+.original-record-box {
+  background: #EFEBE2 !important;
+  border: 1px solid rgba(56, 45, 40, 0.16) !important;
+  border-radius: 14px !important;
+  color: #382D28 !important;
+  box-shadow: 0 6px 18px rgba(56, 45, 40, 0.06) !important;
+}
+
+.detail-section,
+.detail-origin-banner,
+.credits-box,
+.original-record-box,
+.profile-header,
+.contact-form-card {
+  padding: 18px 20px !important;
+  margin-bottom: 16px !important;
+}
+
+.item-left-top {
+  border-radius: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-top: 0 !important;
+  box-shadow: none !important;
+}
+
+.object-card:hover,
+.museum-card:hover,
+.story-timeline-card:hover,
+.category-tile:hover,
+.category-tile.is-active,
+.ed-exhibition-row:hover,
+.ed-source-card:hover {
+  background: #E9E4D9 !important;
+  border-color: #5674C9 !important;
+  box-shadow: 0 10px 24px rgba(56, 45, 40, 0.11) !important;
+}
+
+/* Photo frames: warm paper (#EFEBE2), never stark white */
+.card-image-wrap,
+.category-tile-img-wrap,
+.museum-card-img-wrap,
+.story-timeline-img-wrap,
+.gw-stage,
+.gw-image-slide,
+.gw-mobile-img-wrap,
+.ed-ex-img-wrap,
+.modal-image-wrap,
+.zoom-viewport,
+.item-left-pane {
+  background: #EFEBE2 !important;
+  border-color: rgba(56, 45, 40, 0.14) !important;
+}
+
+/* =========================================================
+   4. EQUAL CARDS & 4 / 2 / 1 RESPONSIVE GRIDS
+   ========================================================= */
+.card-grid,
+.museums-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-rows: 1fr !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+
+@media (max-width: 1024px) {
+  .card-grid,
+  .museums-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-grid,
+  .museums-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+.object-card,
+.museum-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+.card-image-wrap,
+.museum-card-img-wrap {
+  aspect-ratio: 4 / 3 !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 12px !important;
+  overflow: hidden !important;
+  border-bottom: 1px solid rgba(56, 45, 40, 0.12) !important;
+  box-sizing: border-box !important;
+}
+
+.card-image,
+.museum-card-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+.card-body,
+.museum-card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 16px !important;
+  gap: 8px !important;
+  box-sizing: border-box !important;
+}
+
+.card-meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: space-between !important;
+  gap: 4px 10px !important;
+  font-size: 0.72rem !important;
+}
+
+.card-title,
+.museum-card-title {
+  margin: 0 !important;
+  font-size: 1.12rem !important;
+  line-height: 1.25 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  word-break: break-word;
+}
+
+.card-description {
+  margin: 0 !important;
+  font-size: 0.86rem !important;
+  line-height: 1.45 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.card-origin-lines {
+  padding-top: 8px !important;
+  border-top: 1px solid rgba(56, 45, 40, 0.12) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.card-origin-line,
+.card-museum {
+  margin: 0 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.35 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.card-link {
+  margin-top: auto !important;
+  padding-top: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 0.84rem !important;
+  text-decoration: underline;
+  text-decoration-color: #5674C9;
+  text-underline-offset: 4px;
+}
+
+/* Body & secondary text: espresso & muted espresso (never blue for small text) */
+.story-lead,
+.ed-lead,
+.ed-body,
+.card-description,
+.detail-description,
+.timeline-event,
+.credits-list dd,
+.modal-facts dd,
+.ed-ex-count,
+.card-origin-line,
+.section-meta,
+.card-period,
+.card-museum,
+.muted-note,
+.terms-updated,
+.contact-description,
+.contact-email-row,
+.gw-description,
+.gw-scroll-hint {
+  color: #5A4E47 !important;
+}
+
+.card-label,
+.story-stat-num,
+.ed-stat-num,
+.ed-source-name,
+.detail-facts-grid dd,
+.card-origin-line strong,
+.detail-origin-banner strong,
+.ed-toc-link,
+.lang-option,
+.gw-category,
+.story-eyebrow,
+.gw-meta,
+.story-era-tag,
+.story-feature-meta,
+.story-stat-label,
+.ed-stat-label,
+.ed-source-count,
+.ed-toc-num,
+.ed-terms-num,
+.ed-group-count,
+.ed-ex-cta,
+.card-link,
+.story-link-gold,
+.inline-accent-link,
+.timeline-date,
+.filter-field-label,
+.ed-toc-link:hover,
+.ed-toc-link.is-active {
+  color: #382D28 !important;
+}
+
+.story-eyebrow,
+.gw-meta,
+.story-era-tag,
+.story-feature-meta,
+.story-stat-label,
+.ed-stat-label,
+.ed-source-count,
+.ed-toc-num,
+.ed-terms-num,
+.ed-group-count,
+.ed-ex-cta,
+.card-link,
+.story-link-gold,
+.inline-accent-link,
+.timeline-date,
+.filter-field-label {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+}
+
+.ed-toc-link.is-active {
+  border-bottom: 2px solid #5674C9;
+}
+
+.count-pill {
+  background: #E5DFD3 !important;
+  border: 1px solid rgba(56, 45, 40, 0.16) !important;
+  color: #382D28 !important;
+}
+
+/* Buttons: Blue (#5674C9) with white text */
+.story-btn-gold,
+.contact-submit-btn,
+.modal-open-link,
+.featured-btn-primary {
+  background: #5674C9 !important;
+  border: 1px solid #5674C9 !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.story-btn-gold:hover,
+.contact-submit-btn:hover:not(:disabled),
+.modal-open-link:hover {
+  background: #4662B4 !important;
+  border-color: #4662B4 !important;
+  color: #FFFFFF !important;
+}
+
+.story-btn-outline,
+.btn-secondary,
+.modal-cancel-btn,
+.zoom-btn,
+.filter-clear-btn {
+  background: #EFEBE2 !important;
+  color: #382D28 !important;
+  border: 1px solid rgba(56, 45, 40, 0.25) !important;
+}
+
+.story-btn-outline:hover,
+.btn-secondary:hover,
+.filter-clear-btn:hover:not(:disabled) {
+  background: #5674C9 !important;
+  border-color: #5674C9 !important;
+  color: #FFFFFF !important;
+}
+
+/* Inputs & selects: paper (#EFEBE2) */
+.filter-input,
+.filter-select,
+.museums-search-input,
+.museums-country-select,
+.museums-origin-select,
+.contact-input,
+.lang-search {
+  background: #EFEBE2 !important;
+  color: #382D28 !important;
+  border: 1px solid rgba(56, 45, 40, 0.22) !important;
+}
+
+.filter-select option,
+.museums-country-select option,
+.museums-origin-select option,
+.contact-select option {
+  background: #EFEBE2;
+  color: #382D28;
+}
+
+/* Side dots, timeline & progress bar: blue accent lines & active dots */
+.chapter-nav-btn {
+  color: #5A4E47 !important;
+}
+
+.chapter-nav-dot {
+  border-color: rgba(56, 45, 40, 0.45) !important;
+  background: transparent !important;
+}
+
+.chapter-nav-btn.is-active .chapter-nav-dot,
+.gw-dot.is-active,
+.story-timeline-node,
+.story-progress-bar {
+  background: #5674C9 !important;
+  border-color: #5674C9 !important;
+}
+
+.gw-dot {
+  background: rgba(56, 45, 40, 0.25) !important;
+}
+
+.story-timeline::before {
+  background: rgba(56, 45, 40, 0.2) !important;
+}
+
+.info-chip {
+  background: #E5DFD3 !important;
+  border-color: rgba(56, 45, 40, 0.16) !important;
+  color: #382D28 !important;
+}
+
+.modal-backdrop {
+  background: rgba(56, 45, 40, 0.72) !important;
+}
+
+.modal-close {
+  background: #EFEBE2 !important;
+  color: #382D28 !important;
+  border-color: rgba(56, 45, 40, 0.22) !important;
+}
+
+/* =========================================================
+   5. GALLERY WALK — ONE FIXED-HEIGHT CARD (NO BOX IN BOX)
+   No text fade/remount animation, zero double-text overlap.
+   ========================================================= */
+.gw-card-host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.gw-card {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: #EFEBE2;
+  border: 1px solid rgba(56, 45, 40, 0.16);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(56, 45, 40, 0.08);
+  box-sizing: border-box;
+  animation: none !important;
+  transition: none !important;
+}
+
+.gw-card.is-shattering {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.gw-snapshot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-shadow: none !important;
+}
+
+.gw-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: clamp(16px, 2.5vh, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.gw-photo .gw-image {
+  width: auto;
+  height: 85%;
+  max-width: 100%;
+  max-height: 85%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+#chapter-gallery-walk .gw-details {
+  padding: clamp(28px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+  animation: none !important;
+  transition: none !important;
+}
+
+#chapter-gallery-walk .gw-eyebrow,
+#chapter-gallery-walk .gw-category,
+#chapter-gallery-walk .gw-title,
+#chapter-gallery-walk .gw-meta,
+#chapter-gallery-walk .gw-actions,
+#chapter-gallery-walk .gw-progress-dots,
+#chapter-gallery-walk .gw-scroll-hint {
+  margin: 0;
+  animation: none !important;
+  transition: none !important;
+}
+
+#chapter-gallery-walk .gw-title {
+  font-family: 'Gloock', 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(32px, 3.6vw, 56px) !important;
+  line-height: 1.12 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #382D28 !important;
+}
+
+#chapter-gallery-walk .gw-meta {
+  font-size: clamp(16px, 1.35vw, 20px) !important;
+  font-weight: 500 !important;
+  color: #5A4E47 !important;
+  line-height: 1.4;
+}
+
+#chapter-gallery-walk .gw-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+#chapter-gallery-walk .gw-progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+#chapter-gallery-walk .gw-scroll-hint {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5A4E47 !important;
+  margin-top: 4px;
+}
+
+@media (max-width: 899px) {
+  .gw-card-host {
+    display: none !important;
+  }
+
+  #chapter-gallery-walk .gw-mobile-title {
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.gw-crack-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.gw-crack-line {
+  fill: none;
+  stroke: #382D28;
+  stroke-width: 1.5;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: gwCrackDraw 0.24s ease-out forwards;
+}
+
+@keyframes gwCrackDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.gw-shard-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gw-shard-old {
+  z-index: 30;
+}
+
+.gw-shard-new {
+  z-index: 32;
+}
+
+.gw-shard {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+/* =========================================================
+   6. SILK PANEL — CASHMERE / ESPRESSO / BLUE PALETTE
+   ========================================================= */
+.silk-section {
+  position: relative;
+  width: 100%;
+  height: 54svh;
+  min-height: 360px;
+  max-height: 520px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #382D28;
+  border-top: 2px solid #5674C9;
+}
+
+.silk-gradient-base {
+  position: absolute;
+  inset: 0;
+  opacity: 0.92;
+  background:
+    radial-gradient(ellipse 68% 72% at 22% 28%, #E5DFD3 0%, transparent 62%),
+    radial-gradient(ellipse 62% 66% at 78% 24%, #5674C9 0%, transparent 60%),
+    radial-gradient(ellipse 66% 70% at 62% 84%, #382D28 0%, transparent 62%),
+    linear-gradient(135deg, #382D28 0%, #5674C9 52%, #E5DFD3 100%);
+}
+
+.silk-svg-filter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.silk-overlay-copy {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.silk-eyebrow {
+  margin: 0 0 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #EDE8DF;
+}
+
+.silk-heading {
+  margin: 0;
+  font-family: 'Gloock', Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.6rem, 6vw, 5.2rem) !important;
+  line-height: 1.05 !important;
+  color: #EFEBE2 !important;
+  text-shadow: 0 4px 18px rgba(56, 45, 40, 0.45);
+}
+
+.moving-fan-heading {
+  font-family: 'Gloock', 'DM Serif Display', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em !important;
+  word-spacing: 0.05em !important;
+  color: #EDE8DF !important;
+}
+
+/* =========================================================
+   7. COMFORTABLE LETTER & WORD SPACING ACROSS THE SITE
+   Does NOT touch widely spaced small-caps labels.
+   Resets to normal for Hindi, Arabic, Chinese & Japanese.
+   ========================================================= */
+body,
+.site-nav a,
+.site-nav .nav-btn,
+button,
+.object-card,
+.museum-card,
+.modal-square,
+.modal-body,
+.site-footer,
+.lang-menu,
+.lang-option,
+.filter-input,
+.filter-select,
+.contact-input {
+  letter-spacing: 0.01em;
+}
+
+/* Ensure only the single full-width 2px #5674C9 line at the top of the navbar exists */
+.story-progress-track,
+.story-progress-bar {
+  display: none !important;
+}
+
+/* Fix "Museum Explorer" logo spacing & prevent fake bold on Gloock */
+.museum-logo-text,
+.site-header .museum-logo-text,
+.site-header.site-header-glass .museum-logo-text,
+.site-header.site-header-glass.is-transparent .museum-logo-text,
+.site-footer .museum-logo-text {
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+  text-shadow: none !important;
+}
+
+.boot-loader-title,
+h1,
+h2,
+h3,
+h4,
+.story-display-heading,
+.story-timeline-title,
+.story-feature-title,
+.gw-title,
+.gw-mobile-title,
+.ed-display-title,
+.ed-row-heading,
+.ed-terms-title,
+.ed-group-title,
+.ed-ex-title,
+.item-page-title,
+.profile-title,
+.section-title,
+.card-title,
+.museum-card-title,
+.contact-title,
+.silk-heading,
+.museums-page-title {
+  letter-spacing: 0.02em;
+  word-spacing: 0.05em;
+}
+
+/* Keep Gallery Walk one-line title comfortable without clipping */
+#chapter-gallery-walk .gw-title {
+  font-size: clamp(28px, 3.2vw, 52px) !important;
+}
+
+/* Never add letter-spacing to Hindi, Arabic, Chinese or Japanese text */
+html[lang^="hi"] *,
+html[lang^="ar"] *,
+html[lang^="zh"] *,
+html[lang^="ja"] *,
+:lang(hi),
+:lang(ar),
+:lang(zh),
+:lang(ja) {
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plain-fade-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .gw-crack-line {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+}
