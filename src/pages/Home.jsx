@@ -7,8 +7,10 @@ import StoryTimeline from '../components/StoryTimeline.jsx';
 import CategoryTiles from '../components/CategoryTiles.jsx';
 import ItemGrid, { CountryCard } from '../components/ItemGrid.jsx';
 import ItemModal from '../components/ItemModal.jsx';
+import SilkSection from '../components/SilkSection.jsx';
 import SearchFilter from '../components/SearchFilter.jsx';
 import { RevealOnScroll } from '../components/RevealOnScroll.jsx';
+import GlassShatterReveal from '../components/GlassShatterReveal.jsx';
 import { getAllItems, getCountryProfiles } from '../utils/loadItems.js';
 import { getPeriodBucket, shortCategoryLabel } from '../utils/formatItem.js';
 
@@ -119,20 +121,16 @@ export default function Home() {
     <>
       <StoryChrome />
 
-      {/* Chapter 1: Cinematic Spotlight Hero with 3D floating objects */}
+      {/* Chapter 1: 3D Card Fan Hero (untouched) */}
       <HeroSection
         items={allItems}
         onSelectItem={setSelectedItem}
-        onExploreClick={() =>
-          document.getElementById('chapter-gallery-walk')?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-          })
-        }
+        onExploreClick={scrollToObjects}
       />
 
-      {/* Chapter 2: Short introduction with live GSAP count-up numbers */}
-      <StoryIntro items={allItems} />
+      <div className="below-hero">
+        {/* Chapter 2: Short introduction with live GSAP count-up numbers */}
+        <StoryIntro items={allItems} />
 
       {/* Chapter 3: Pinned GSAP ScrollTrigger Gallery Walk */}
       <GalleryWalk items={allItems} onSelectItem={setSelectedItem} />
@@ -159,17 +157,19 @@ export default function Home() {
             className="landing-section scroll-anchor"
             aria-labelledby="objects-heading"
           >
-            <div className="section-header">
-              <h2 id="objects-heading" className="section-title">
-                Historical Objects
-              </h2>
-              <span className="section-meta">
-                Showing {visibleItems.length} of {filteredItems.length}
-                {hasActiveFilters
-                  ? ` matching (from ${allItems.length} total)`
-                  : ' verified open-access objects'}
-              </span>
-            </div>
+            <GlassShatterReveal>
+              <div className="section-header">
+                <h2 id="objects-heading" className="section-title">
+                  Historical Objects
+                </h2>
+                <span className="section-meta">
+                  Showing {visibleItems.length} of {filteredItems.length}
+                  {hasActiveFilters
+                    ? ` matching (from ${allItems.length} total)`
+                    : ' verified open-access objects'}
+                </span>
+              </div>
+            </GlassShatterReveal>
 
             <SearchFilter
               search={search}
@@ -228,14 +228,16 @@ export default function Home() {
             className="landing-section scroll-anchor"
             aria-labelledby="countries-heading"
           >
-            <div className="section-header">
-              <h2 id="countries-heading" className="section-title">
-                Country Profiles
-              </h2>
-              <span className="section-meta">
-                All {countryProfiles.length} countries by catalogued objects
-              </span>
-            </div>
+            <GlassShatterReveal>
+              <div className="section-header">
+                <h2 id="countries-heading" className="section-title">
+                  Country Profiles
+                </h2>
+                <span className="section-meta">
+                  All {countryProfiles.length} countries by catalogued objects
+                </span>
+              </div>
+            </GlassShatterReveal>
 
             <div className="card-grid">
               {countryProfiles.map((profile) => (
@@ -247,6 +249,10 @@ export default function Home() {
 
         <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
       </main>
+
+        {/* Interactive Silk Panel above footer */}
+        <SilkSection />
+      </div>
     </>
   );
 }

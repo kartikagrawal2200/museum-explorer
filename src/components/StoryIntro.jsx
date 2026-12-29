@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
+import GlassShatterReveal from './GlassShatterReveal.jsx';
 
 export default function StoryIntro({ items }) {
   const sectionRef = useRef(null);
@@ -71,15 +72,17 @@ export default function StoryIntro({ items }) {
       aria-labelledby="intro-heading"
     >
       <div className="story-inner">
-        <p className="story-eyebrow">CHAPTER 02 · THE COLLECTION</p>
-        <h2 id="intro-heading" className="story-display-heading">
-          Quiet objects that carry centuries across borders
-        </h2>
-        <p className="story-lead">
-          Every entry in Museum Explorer is gathered directly from open-access museum
-          records and heritage archives. When a date, find spot, or description is missing
-          from the source, it stays honestly marked as <em>&ldquo;Not recorded.&rdquo;</em>
-        </p>
+        <GlassShatterReveal>
+          <p className="story-eyebrow">CHAPTER 02 · THE COLLECTION</p>
+          <h2 id="intro-heading" className="story-display-heading">
+            Quiet objects that carry centuries across borders
+          </h2>
+          <p className="story-lead">
+            Every entry in Museum Explorer is gathered directly from open-access museum
+            records and heritage archives. When a date, find spot, or description is missing
+            from the source, it stays honestly marked as <em>&ldquo;Not recorded.&rdquo;</em>
+          </p>
+        </GlassShatterReveal>
 
         <div className="story-stats-grid" role="list" aria-label="Collection statistics">
           {stats.map((stat) => (

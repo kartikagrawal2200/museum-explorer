@@ -38,9 +38,18 @@ export function CountryCard({ profile }) {
 }
 
 export default function ItemGrid({ items, onSelect }) {
+  const uniqueItems = [];
+  const seenIds = new Set();
+
+  for (const item of Array.isArray(items) ? items : []) {
+    if (!item || !item.id || seenIds.has(item.id)) continue;
+    seenIds.add(item.id);
+    uniqueItems.push(item);
+  }
+
   return (
     <div className="card-grid">
-      {items.map((item) => (
+      {uniqueItems.map((item) => (
         <ItemCard key={item.id} item={item} onSelect={onSelect} />
       ))}
     </div>

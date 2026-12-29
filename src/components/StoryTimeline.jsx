@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { RevealOnScroll } from './RevealOnScroll.jsx';
+import GlassShatterReveal from './GlassShatterReveal.jsx';
 import { getCardImageUrl, getPeriodBucket, handleImageFallback, shortCategoryLabel } from '../utils/formatItem.js';
 
 const ERAS = [
@@ -40,7 +41,7 @@ export default function StoryTimeline({ items, onSelectItem }) {
       aria-labelledby="timeline-heading"
     >
       <div className="story-inner">
-        <RevealOnScroll>
+        <GlassShatterReveal>
           <p className="story-eyebrow">CHAPTER 03 · JOURNEY THROUGH TIME</p>
           <h2 id="timeline-heading" className="story-display-heading">
             From ancient bronze to the modern age
@@ -49,7 +50,7 @@ export default function StoryTimeline({ items, onSelectItem }) {
             Follow the recorded dates across the collection — ordered from the earliest
             surviving pieces to objects crafted in recent centuries.
           </p>
-        </RevealOnScroll>
+        </GlassShatterReveal>
 
         <ol className="story-timeline">
           {eraEntries.map((era, index) => {
