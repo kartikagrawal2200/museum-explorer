@@ -69,7 +69,8 @@ img {
 .brand-title {
   font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
   color: var(--text);
 }
 
@@ -110,7 +111,8 @@ img {
   margin: 0;
   font-size: 1.35rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
   color: var(--text);
 }
 
@@ -250,7 +252,8 @@ img {
   font-size: 1.04rem;
   font-weight: 700;
   line-height: 1.28;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
   color: var(--text);
   display: -webkit-box;
   -webkit-line-clamp: 2;

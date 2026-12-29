@@ -316,7 +316,8 @@
   font-size: clamp(1.5rem, 2.5vw, 2.05rem);
   font-weight: 800;
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
   color: var(--text);
 }
 
@@ -502,7 +503,8 @@
   margin: 0;
   font-size: clamp(1.6rem, 3vw, 2.3rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
   color: var(--text);
 }
 
@@ -802,7 +804,8 @@
   font-size: 40px;
   font-weight: 800;
   line-height: 1.12;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.015em;
+  word-spacing: 0.05em;
   color: var(--text);
 }
 
