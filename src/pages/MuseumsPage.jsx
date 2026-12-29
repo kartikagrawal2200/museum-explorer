@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RevealOnScroll } from '../components/RevealOnScroll.jsx';
+import CustomSelect from '../components/CustomSelect.jsx';
 import { getAllItems } from '../utils/loadItems.js';
 import { getCardImageUrl, handleImageFallback } from '../utils/formatItem.js';
 
@@ -188,19 +189,18 @@ export default function MuseumsPage() {
                 <label htmlFor="museum-location-select" className="filter-field-label">
                   Museum location
                 </label>
-                <select
+                <CustomSelect
                   id="museum-location-select"
-                  className="museums-country-select"
+                  ariaLabel="Filter by museum location"
+                  className="museums-country-cselect"
                   value={locationFilter}
-                  onChange={(e) => setLocationFilter(e.target.value)}
-                >
-                  <option value="">All locations</option>
-                  {museumLocations.map(([loc]) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
+                  onChange={setLocationFilter}
+                  placeholder="All locations"
+                  options={[
+                    { value: '', label: 'All locations' },
+                    ...museumLocations.map(([loc]) => ({ value: loc, label: loc })),
+                  ]}
+                />
               </div>
 
               <div className="filter-field filter-field-search">
@@ -221,19 +221,21 @@ export default function MuseumsPage() {
                 <label htmlFor="museum-origin-select" className="filter-field-label">
                   Objects from
                 </label>
-                <select
+                <CustomSelect
                   id="museum-origin-select"
-                  className="museums-origin-select"
+                  ariaLabel="Filter by origin country"
+                  className="museums-origin-cselect"
                   value={originFilter}
-                  onChange={(e) => setOriginFilter(e.target.value)}
-                >
-                  <option value="">All countries</option>
-                  {originCountries.map(([countryName, count]) => (
-                    <option key={countryName} value={countryName}>
-                      {countryName} ({count})
-                    </option>
-                  ))}
-                </select>
+                  onChange={setOriginFilter}
+                  placeholder="All countries"
+                  options={[
+                    { value: '', label: 'All countries' },
+                    ...originCountries.map(([countryName, count]) => ({
+                      value: countryName,
+                      label: `${countryName} (${count})`,
+                    })),
+                  ]}
+                />
               </div>
 
               <button

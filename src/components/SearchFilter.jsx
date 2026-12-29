@@ -1,3 +1,5 @@
+import CustomSelect from './CustomSelect.jsx';
+
 export default function SearchFilter({
   search,
   onSearchChange,
@@ -18,6 +20,23 @@ export default function SearchFilter({
   resultCount,
   totalCount,
 }) {
+  const countryOptions = [
+    { value: '', label: 'All countries' },
+    ...countries.map((c) => ({ value: c, label: c })),
+  ];
+  const museumOptions = [
+    { value: '', label: 'All museums' },
+    ...museums.map((m) => ({ value: m, label: m })),
+  ];
+  const categoryOptions = [
+    { value: '', label: 'All categories' },
+    ...categories.map((cat) => ({ value: cat, label: cat })),
+  ];
+  const periodOptions = [
+    { value: '', label: 'All periods' },
+    ...periods.map((p) => ({ value: p, label: p })),
+  ];
+
   return (
     <div className="filter-bar" role="search" aria-label="Search and filter historical objects">
       <div className="filter-search-wrap">
@@ -35,61 +54,41 @@ export default function SearchFilter({
       </div>
 
       <div className="filter-selects">
-        <select
-          aria-label="Filter by country"
-          className="filter-select"
+        <CustomSelect
+          ariaLabel="Filter by country"
+          className="filter-select-wrap"
           value={country}
-          onChange={(e) => onCountryChange(e.target.value)}
-        >
-          <option value="">All countries</option>
-          {countries.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
+          onChange={onCountryChange}
+          options={countryOptions}
+          placeholder="All countries"
+        />
 
-        <select
-          aria-label="Filter by museum"
-          className="filter-select"
+        <CustomSelect
+          ariaLabel="Filter by museum"
+          className="filter-select-wrap"
           value={museum}
-          onChange={(e) => onMuseumChange(e.target.value)}
-        >
-          <option value="">All museums</option>
-          {museums.map((m) => (
-            <option key={m} value={m}>
-              {m}
-            </option>
-          ))}
-        </select>
+          onChange={onMuseumChange}
+          options={museumOptions}
+          placeholder="All museums"
+        />
 
-        <select
-          aria-label="Filter by category"
-          className="filter-select"
+        <CustomSelect
+          ariaLabel="Filter by category"
+          className="filter-select-wrap"
           value={category}
-          onChange={(e) => onCategoryChange(e.target.value)}
-        >
-          <option value="">All categories</option>
-          {categories.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
+          onChange={onCategoryChange}
+          options={categoryOptions}
+          placeholder="All categories"
+        />
 
-        <select
-          aria-label="Filter by period"
-          className="filter-select"
+        <CustomSelect
+          ariaLabel="Filter by period"
+          className="filter-select-wrap"
           value={period}
-          onChange={(e) => onPeriodChange(e.target.value)}
-        >
-          <option value="">All periods</option>
-          {periods.map((p) => (
-            <option key={p} value={p}>
-              {p}
-            </option>
-          ))}
-        </select>
+          onChange={onPeriodChange}
+          options={periodOptions}
+          placeholder="All periods"
+        />
 
         <button
           type="button"

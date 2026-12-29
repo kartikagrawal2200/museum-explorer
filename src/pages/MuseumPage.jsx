@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import ItemGrid from '../components/ItemGrid.jsx';
 import ItemModal from '../components/ItemModal.jsx';
+import CustomSelect from '../components/CustomSelect.jsx';
 import { getAllItems } from '../utils/loadItems.js';
 import { shortCategoryLabel } from '../utils/formatItem.js';
 
@@ -133,23 +134,24 @@ export default function MuseumPage() {
             <label htmlFor="museum-made-in-select" className="filter-field-label">
               Made in
             </label>
-            <select
+            <CustomSelect
               id="museum-made-in-select"
-              className="museums-origin-select"
+              ariaLabel="Filter by country where made"
+              className="museums-origin-cselect"
               value={originFilter}
-              onChange={(e) => {
-                const next = e.target.value;
+              onChange={(next) => {
                 if (next) setSearchParams({ country: next });
                 else setSearchParams({});
               }}
-            >
-              <option value="">All countries ({allMuseumItems.length})</option>
-              {summary.countries.map(([country, count]) => (
-                <option key={country} value={country}>
-                  {country} ({count})
-                </option>
-              ))}
-            </select>
+              placeholder={`All countries (${allMuseumItems.length})`}
+              options={[
+                { value: '', label: `All countries (${allMuseumItems.length})` },
+                ...summary.countries.map(([country, count]) => ({
+                  value: country,
+                  label: `${country} (${count})`,
+                })),
+              ]}
+            />
           </div>
         </div>
         <ItemGrid items={items} onSelect={setSelectedItem} />

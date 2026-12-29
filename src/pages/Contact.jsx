@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import CustomSelect from '../components/CustomSelect.jsx';
 
 const TOPICS = [
   'General question',
@@ -178,23 +179,20 @@ export default function Contact() {
               <label htmlFor="contact-topic" className="contact-sr-only">
                 Topic
               </label>
-              <select
+              <CustomSelect
                 id="contact-topic"
                 name="topic"
-                className={`contact-input contact-select ${!topic ? 'is-placeholder' : ''}`}
+                ariaLabel="Topic"
+                className="contact-cselect"
                 value={topic}
-                onChange={(e) => setTopic(e.target.value)}
+                onChange={setTopic}
+                placeholder="Choose an option"
                 required
-              >
-                <option value="" disabled>
-                  Choose an option
-                </option>
-                {TOPICS.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
+                options={[
+                  { value: '', label: 'Choose an option', disabled: true },
+                  ...TOPICS.map((item) => ({ value: item, label: item })),
+                ]}
+              />
             </div>
 
             <div className="contact-field">
